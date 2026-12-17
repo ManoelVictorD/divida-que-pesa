@@ -92,7 +92,7 @@ bloqueante com Gitleaks, TruffleHog, pip-audit, Trivy, CodeQL,
 zizmor, SBOM, axe e orçamento de performance; actions fixadas por
 SHA com `actions.lock`.
 
-- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/stuff/nb2f0juabe508gw4p0l9eykw5/payments.js —
+- **Canary token (A49) plantado em 17/12/2026:** https://nb2f0juabe508gw4p0l9eykw5.canarytokens.com/ —
   tripwire de detecção (web bug, memo conforme o repositório); se
   alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
   acessada por nós; a trava `canary-trava` confere a presença aqui e
