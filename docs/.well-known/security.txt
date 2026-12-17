@@ -1,0 +1,5 @@
+Contact: https://github.com/ManoelVictorD/divida-que-pesa/security/advisories/new
+Expires: 2027-12-16T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://manoelvictord.github.io/divida-que-pesa/.well-known/security.txt
+Policy: https://github.com/ManoelVictorD/divida-que-pesa/blob/main/SECURITY.md

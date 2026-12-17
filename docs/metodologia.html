@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Metodologia — Dívida que Pesa</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cabecalho">
+<p class="chapeu">Dívida que Pesa</p>
+<h1>Metodologia</h1>
+<nav aria-label="Seções"><a href="index.html">Matéria</a>
+<a href="fontes.html">Fontes</a></nav>
+</header>
+<main>
+<section class="materia">
+<h2>Regra de ouro: sem fonte e data, não é fato</h2>
+<p>Entram como fato somente os números registrados com fonte e data
+em <code>data/raw/series.csv</code>: Peic/CNC de novembro/2026
+(81,8% das famílias endividadas; projeção de 82% para dezembro/2026,
+natureza "projeção"), juros em 11,01% da renda e inadimplência do
+crédito livre em 8,20% em outubro/2026 (estudo com séries do BCB e
+da PNAD, 06/12/2026). A validação do pipeline reprova série oficial
+sem fonte registrada, sem data ou sem validade de curadoria.</p>
+<h2>Modalidades: lacuna declarada</h2>
+<p>Taxa média oficial por modalidade (cartão rotativo, parcelado,
+cheque especial, crédito pessoal, consignado, financiamento) não foi
+confirmada nesta curadoria. Por isso as seis modalidades nascem
+"a verificar", sem taxa afirmada — a validação proíbe taxa em linha
+sem fonte. No simulador, a taxa é premissa de quem usa, rotulada
+como premissa em toda saída.</p>
+<h2>Contas</h2>
+<ul>
+<li><strong>Juros sobre a renda:</strong> renda × 11,01% (exemplo:
+R$ 3.000 → R$ 330,30/mês).</li>
+<li><strong>Peso por modalidade:</strong> juros/mês = saldo × taxa
+mensal; fatia da renda = juros ÷ renda; ranking decrescente.</li>
+<li><strong>Troca:</strong> economia/mês = saldo × (taxa atual −
+taxa nova), saldo constante no horizonte — comparação de taxas, não
+proposta de crédito.</li>
+<li><strong>Quitação:</strong> pagamento fixo mensal com juros sobre
+o saldo; pagamento menor ou igual aos juros do mês nunca quita e o
+simulador diz isso.</li>
+<li><strong>Cenários sintéticos:</strong> 8 famílias declaradas
+sintéticas, com taxas ilustrativas, para exercitar o ranking —
+nunca apresentados como famílias reais.</li>
+</ul>
+<h2>Reprodutibilidade</h2>
+<p><code>python scripts/reproduzir.py</code> valida os CSVs, simula
+os cenários, confere DuckDB × Polars (mediana e maior peso) e gera
+<code>data/processed/metricas.json</code>, o DuckDB, o relatório e os
+dados da demo. Divergência entre engines reprova o build.</p>
+<h2>Limites</h2>
+<p>Projeção não é fato realizado. O percentual de juros sobre a
+renda é média das famílias: a sua fatia pode ser maior ou menor —
+o simulador mostra a sua. Tarifas, seguros e IOF não entram nas
+contas declaradas.</p>
+</section>
+</main>
+<footer><p><a href="index.html">Voltar à matéria</a></p></footer>
+</body>
+</html>

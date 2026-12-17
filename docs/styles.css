@@ -1,0 +1,83 @@
+/* Dívida que Pesa — matéria de dados editorial.
+   Tokens: papel jornal creme, tinta preta, vermelho-editorial.
+   Ver docs/DESIGN.md. Nunca paleta Armadaine. */
+:root{
+  --papel:#f7f1e3; --papel-claro:#fffaf0; --tinta:#141210;
+  --tinta-suave:#4a4238; --vermelho:#b91c1c; --vermelho-escuro:#7f1d1d;
+  --linha:#d8cdb4; --destaque:#fdf3e7;
+  --fonte-titulo:Georgia,"Times New Roman",serif;
+  --fonte-texto:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);
+  font-family:var(--fonte-texto);line-height:1.55}
+.cabecalho{max-width:68rem;margin:0 auto;padding:2rem 1.25rem 1.25rem;
+  border-bottom:6px double var(--tinta);text-align:center}
+.chapeu{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;
+  color:var(--vermelho);font-weight:bold;margin:0}
+h1{font-family:var(--fonte-titulo);font-size:clamp(2.6rem,8vw,4.6rem);
+  line-height:1.02;margin:.35rem 0}
+h1 span{color:var(--vermelho)}
+.lide{max-width:46rem;margin:0 auto;text-align:justify;font-size:1.08rem}
+.lide::first-letter{font-size:2.6em;float:left;line-height:.85;
+  padding-right:.08em;color:var(--vermelho);font-weight:bold}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;justify-content:center;
+  margin-top:1.1rem;border-top:1px solid var(--tinta);padding-top:.7rem}
+nav a{color:var(--tinta);font-weight:bold;text-decoration:none;
+  text-transform:uppercase;font-size:.8rem;letter-spacing:.06em}
+nav a:hover,nav a:focus{color:var(--vermelho);text-decoration:underline}
+main{max-width:68rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+.materia{border-bottom:1px solid var(--linha);padding:1.4rem 0}
+h2{font-family:var(--fonte-titulo);font-size:1.7rem;margin:.2rem 0 .8rem;
+  border-bottom:3px solid var(--tinta);padding-bottom:.35rem}
+h3{font-size:1.15rem;margin:1.2rem 0 .5rem}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:1rem;margin:1rem 0}
+.numero{background:var(--papel-claro);border-top:4px solid var(--vermelho);
+  padding:.9rem 1rem}
+.numero b{font-size:2.4rem;color:var(--vermelho);display:block;line-height:1}
+.numero p{margin:.5rem 0 0}
+.campo{display:block;font-weight:bold;margin:.7rem 0}
+.campo input{display:block;width:100%;max-width:22rem;margin-top:.3rem;
+  padding:.55rem .7rem;font:inherit;background:var(--papel-claro);
+  border:1.5px solid var(--tinta);border-radius:0;color:var(--tinta)}
+.campo input:focus{outline:3px solid var(--vermelho);outline-offset:1px}
+.grade-dividas,.grade-troca{display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.4rem 1.2rem}
+.divida{border:1px solid var(--linha);background:var(--papel-claro);
+  padding:.6rem .9rem}
+.divida legend{font-weight:bold;padding:0 .3rem}
+.divida .campo input{max-width:none}
+.erro{color:var(--vermelho-escuro);font-weight:bold;min-height:1.4em}
+.veredito{border-left:6px solid var(--vermelho);background:var(--destaque);
+  padding:.9rem 1.1rem;margin:1rem 0;font-size:1.05rem}
+.barra-linha{margin:.85rem 0}
+.barra-rotulo{display:flex;justify-content:space-between;gap:1rem;
+  font-size:.95rem;margin-bottom:.25rem;flex-wrap:wrap}
+.barra-rotulo b{white-space:nowrap}
+.barra-trilho{background:#e9dfc9;height:1.35rem;width:100%}
+.barra{background:var(--vermelho);height:100%;min-width:0}
+.barra.tinta{background:var(--tinta)}
+.barra-nota{font-size:.88rem;color:var(--tinta-suave);margin-top:.2rem}
+.tabela-rolavel{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;margin:.8rem 0;
+  background:var(--papel-claro)}
+th{border-top:3px solid var(--tinta);border-bottom:1px solid var(--tinta);
+  text-align:left;padding:.5rem}
+td{border-bottom:1px solid var(--linha);padding:.45rem .5rem;vertical-align:top}
+.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+button{font:inherit;font-weight:bold;cursor:pointer;background:var(--tinta);
+  color:var(--papel);border:2px solid var(--tinta);padding:.55rem 1rem}
+button:hover,button:focus{background:var(--vermelho);border-color:var(--vermelho)}
+.nota{color:var(--tinta-suave);font-size:.93rem}
+.aviso{background:var(--destaque);border:1px solid var(--linha);
+  padding:1rem 1.2rem;margin-top:1.4rem}
+footer{max-width:68rem;margin:0 auto;padding:1.2rem;border-top:6px double var(--tinta);
+  text-align:center;color:var(--tinta-suave)}
+a{color:var(--vermelho-escuro)}
+:focus-visible{outline:3px solid var(--vermelho);outline-offset:2px}
+@media (max-width:40rem){
+  .lide{text-align:left}
+  .barra-rotulo{flex-direction:column;gap:0}
+  h2{font-size:1.4rem}
+}

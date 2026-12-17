@@ -1,0 +1,9 @@
+rotulo,renda_mensal,saldo_total,juros_mes_total,pct_renda_em_juros,modalidade_que_mais_pesa
+Família sintética A — renda de R$ 2.000,2000.0,3000.0,300.0,15.0,cartao_rotativo
+Família sintética B — renda de R$ 3.000,3000.0,17000.0,740.0,24.6667,cartao_rotativo
+Família sintética C — renda de R$ 3.000 só consignado,3000.0,12000.0,240.0,8.0,consignado
+Família sintética D — renda de R$ 5.000,5000.0,34000.0,1320.0,26.4,cartao_rotativo
+Família sintética E — renda de R$ 1.500,1500.0,3500.0,295.0,19.6667,cartao_rotativo
+Família sintética F — renda de R$ 8.000,8000.0,40000.0,1280.0,16.0,cartao_rotativo
+Família sintética G — sem dívida,4000.0,0.0,0.0,0.0,
+Família sintética H — renda de R$ 2.500,2500.0,15000.0,711.0,28.44,cartao_rotativo

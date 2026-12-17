@@ -1,0 +1,5 @@
+serie,rotulo,referencia,valor_pct,natureza,fonte_id,data_fonte,validade_ate,nota
+peic_endividadas,Famílias endividadas (Peic/CNC),2026-11,81.8,oficial,peic-cnc,2026-12-15,2027-01-31,Novembro/2026; registro da análise de mercado de 15/12/2026 — conferir a divulgação Peic/CNC do mês antes de republicar
+peic_projecao,Famílias endividadas — projeção Peic/CNC,2026-12,82.0,projecao,peic-cnc,2026-12-15,2027-01-31,Projeção de recorde para dezembro/2026 — nunca tratar como fato realizado
+juros_sobre_renda,Juros sobre a renda das famílias,2026,11.01,oficial,estudo-bcb-pnad,2026-12-06,2027-03-31,Recorde da série desde 2005; estudo com séries do BCB e da PNAD publicado em 06/12/2026
+inadimplencia_credito_livre,Inadimplência do crédito livre,2026-10,8.20,oficial,estudo-bcb-pnad,2026-12-06,2027-02-28,Outubro/2026; recorde desde 2011 segundo o estudo com séries do BCB e da PNAD de 06/12/2026

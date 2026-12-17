@@ -1,0 +1,4 @@
+fonte_id,nome,tipo,url,data_acesso,nota
+peic-cnc,Peic/CNC — Pesquisa de Endividamento e Inadimplência do Consumidor,oficial,,2026-12-15,81.8% das famílias endividadas em novembro/2026 e projeção de 82% em dezembro/2026 conforme análise de mercado registrada em 15/12/2026; URL da divulgação a registrar na próxima curadoria
+estudo-bcb-pnad,Estudo com séries do BCB e da PNAD sobre juros e renda,oficial,,2026-12-06,Publicado em 06/12/2026: juros em 11.01% da renda (recorde desde 2005) e inadimplência do crédito livre em 8.20% em outubro/2026 (recorde desde 2011); URL a registrar na próxima curadoria
+premissa-simulacao,Premissa de quem simula (taxas e saldos digitados),premissa_aprovada,,2026-12-17,Taxa por modalidade não é afirmada como oficial sem fonte e data; o simulador usa a taxa do contrato de quem usa

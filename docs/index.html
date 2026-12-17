@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Endividamento das famílias em 2026 com fonte e data: 81,8% endividadas em novembro/2026 (Peic/CNC), juros em 11,01% da renda e inadimplência do crédito livre em 8,20%. Descubra qual dívida pesa mais por real de renda.">
+<title>Dívida que Pesa — qual dívida come a sua renda</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="cabecalho">
+  <p class="chapeu">Matéria de dados · endividamento das famílias · edição de 17/12/2026</p>
+  <h1>Dívida que <span>Pesa</span></h1>
+  <p class="lide">Em novembro/2026, <strong>81,8% das famílias estavam
+  endividadas</strong> (Peic/CNC), com projeção de recorde de
+  <strong>82% em dezembro</strong>. Os juros consomem
+  <strong>11,01% da renda das famílias</strong> — recorde da série
+  desde 2005 — e a inadimplência do crédito livre chegou a
+  <strong>8,20% em outubro/2026</strong>, recorde desde 2011 (estudo
+  com séries do BCB e da PNAD, 06/12/2026). A manchete não diz qual
+  dívida pesa mais. Esta página mostra, por real de renda.</p>
+  <nav aria-label="Seções">
+    <a href="#manchete">A manchete em números</a>
+    <a href="#simulador">Qual dívida pesa mais</a>
+    <a href="#troca">Trocar a cara pela barata</a>
+    <a href="#series">Séries e lacunas</a>
+    <a href="metodologia.html">Metodologia</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+</header>
+
+<main>
+<section id="manchete" class="materia">
+  <h2>1 · A manchete em números</h2>
+  <div class="numeros">
+    <article class="numero"><b>81,8%</b><p>famílias endividadas em
+    novembro/2026 (Peic/CNC) — 818 em cada 1.000 famílias. Projeção
+    para dezembro/2026: 82%, ainda projeção, não fato.</p></article>
+    <article class="numero"><b>11,01%</b><p>da renda das famílias vai
+    para juros, recorde desde 2005 (estudo BCB/PNAD, 06/12/2026).
+    Numa renda de R$ 3.000, são <strong>R$ 330,30/mês</strong> —
+    R$ 3.963,60 em 12 meses.</p></article>
+    <article class="numero"><b>8,20%</b><p>inadimplência do crédito
+    livre em outubro/2026, recorde desde 2011 (mesmo estudo). É o
+    sinal de que o peso já virou atraso.</p></article>
+  </div>
+  <div id="grafico-manchete" role="img" aria-label="Gráfico anotado dos três números da manchete"></div>
+  <p class="nota">Cada número carrega fonte e data na tabela de séries
+  abaixo. Série sem fonte confirmada não entra como fato: taxa por
+  modalidade, por exemplo, está declarada como lacuna — no simulador,
+  a taxa é a do seu contrato, nunca um número inventado.</p>
+</section>
+
+<section id="simulador" class="materia">
+  <h2>2 · Qual dívida pesa mais na sua renda</h2>
+  <p>Informe a renda e, para cada dívida, o saldo e a taxa mensal do
+  seu contrato. O ranking ordena pelos juros por mês e mostra a fatia
+  da renda — é aí que a troca da dívida cara pela barata aparece.</p>
+  <label class="campo">Renda mensal da família (R$)
+    <input id="renda" type="number" min="1" max="100000000" step="50" value="3000">
+  </label>
+  <div class="grade-dividas" id="grade-dividas"></div>
+  <p id="erro-simulador" class="erro" aria-live="polite"></p>
+  <div id="resultado" aria-live="polite"></div>
+  <div id="grafico-ranking" role="img" aria-label="Gráfico de barras dos juros por mês de cada dívida"></div>
+  <div class="acoes">
+    <button id="exportar-csv" type="button">Exportar CSV</button>
+    <button id="exportar-json" type="button">Exportar JSON</button>
+    <button id="exportar-texto" type="button">Exportar resumo em texto</button>
+  </div>
+  <p class="nota">Cálculo e exportação acontecem no seu navegador, sem
+  coleta. Valores pré-preenchidos são premissas ilustrativas editáveis,
+  não taxas oficiais de modalidade.</p>
+</section>
+
+<section id="troca" class="materia">
+  <h2>3 · Trocar a dívida cara pela barata</h2>
+  <p>No exemplo ilustrativo, R$ 5.000 a 10,00%/mês custam
+  R$ 500,00/mês de juros; a 2,00%/mês, R$ 100,00/mês — economia de
+  <strong>R$ 400,00/mês</strong>, R$ 4.800,00 em 12 meses. Ajuste com
+  as taxas reais que você conseguir e veja o seu número.</p>
+  <div class="grade-troca">
+    <label class="campo">Saldo a trocar (R$)
+      <input id="troca-saldo" type="number" min="0" max="100000000" step="100" value="5000"></label>
+    <label class="campo">Taxa atual (%/mês — premissa)
+      <input id="troca-atual" type="number" min="0" max="100" step="0.1" value="10"></label>
+    <label class="campo">Taxa nova (%/mês — premissa)
+      <input id="troca-nova" type="number" min="0" max="100" step="0.1" value="2"></label>
+    <label class="campo">Horizonte (meses)
+      <input id="troca-meses" type="number" min="1" max="360" step="1" value="12"></label>
+    <label class="campo">Pagamento mensal para quitar (R$)
+      <input id="troca-pagamento" type="number" min="0" max="100000000" step="10" value="600"></label>
+  </div>
+  <div id="resultado-troca" aria-live="polite"></div>
+  <p class="nota">Modelo declarado: saldo constante na comparação de
+  taxas e pagamento fixo na projeção de quitação. Não é proposta de
+  crédito: condições reais dependem da instituição e do contrato.</p>
+</section>
+
+<section id="series" class="materia">
+  <h2>4 · Séries registradas e lacunas declaradas</h2>
+  <div class="tabela-rolavel"><table id="tabela-series">
+    <thead><tr><th>Série</th><th>Referência</th><th>Valor</th>
+    <th>Natureza</th><th>Fonte · data</th><th>Validade da curadoria</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h3>Modalidades sem taxa oficial afirmada</h3>
+  <div class="tabela-rolavel"><table id="tabela-modalidades">
+    <thead><tr><th>Modalidade</th><th>Status</th><th>Leitura</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h3>O que falta para fechar o cruzamento</h3>
+  <ul id="a-verificar"></ul>
+</section>
+
+<section class="materia aviso">
+  <h2>Antes de decidir</h2>
+  <p>Este projeto organiza números públicos com fonte e data e simula
+  o peso dos juros com as suas premissas. Ele não recomenda instituição,
+  não promete portabilidade e não substitui a leitura do contrato:
+  taxa, prazo, seguros e tarifas mudam a conta.</p>
+</section>
+</main>
+
+<footer>
+  <p>Dataset reproduzível com DuckDB + Polars · notebook e exportação no
+  repositório · <a href="https://github.com/ManoelVictorD/divida-que-pesa">github.com/ManoelVictorD/divida-que-pesa</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "ids": [
+    "manchete",
+    "grafico-manchete",
+    "simulador",
+    "renda",
+    "grade-dividas",
+    "erro-simulador",
+    "resultado",
+    "grafico-ranking",
+    "exportar-csv",
+    "exportar-json",
+    "exportar-texto",
+    "troca",
+    "troca-saldo",
+    "troca-atual",
+    "troca-nova",
+    "troca-meses",
+    "troca-pagamento",
+    "resultado-troca",
+    "series",
+    "tabela-series",
+    "tabela-modalidades",
+    "a-verificar"
+  ],
+  "titulos": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "3",
+    "3",
+    "2"
+  ],
+  "h1": 1
+}
