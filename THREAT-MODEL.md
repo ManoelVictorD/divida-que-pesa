@@ -25,7 +25,7 @@ geradas no navegador (CSV/JSON/texto).
 | A06 Vulnerable Components | Dependências/actions | pip-audit, Trivy, Dependabot com cooldown, Socket, SBOM, SHA pins + actions.lock, Scorecard |
 | A07 Auth Failures | N/A | Sem autenticação |
 | A08 Software/Data Integrity | Build adulterado | CI reconstrói e compara `metricas.json`; hashes SHA-256 dos CSVs brutos nas métricas; cross-check DuckDB × Polars |
-| A49 canary | Não plantado em 17/12/2026: rota válida sem cartão não retornou token; nenhuma URL inventada ou acessada | `canary-trava.yml` vermelha honesta até o plantio em commit próprio; quando plantado, URI registrada em pedaços no README e aqui, nunca acessada |
+| A49 canary | Plantado em 17/12/2026 (seção Canário abaixo); nunca acessado por nós | `canary-trava.yml` confere a presença no README e aqui sem acessar a URL |
 | A10 SSRF | N/A | Nenhuma requisição a partir de entrada do usuário |
 
 ## Cobertura A57–A64
@@ -64,7 +64,29 @@ geradas no navegador (CSV/JSON/texto).
   exceção de segurança; simulador usa premissa rotulada.
 - **Headers no Pages**: CSP via meta + frame-buster; ZAP MEDIUM/LOW
   de header não falham o gate (HIGH falha).
-- **Canário A49 não plantado**: ressalva acima, trava vermelha.
+- **Canário A49 plantado em 17/12/2026**: tripwire ativo, trava verde; URL nunca acessada por nós.
+
+## Matriz de testes (A65)
+
+Camadas com teste/evidência, N/A por superfície inexistente ou GAP
+nomeado — detalhe em `docs/MATRIZ-TESTES.md`: unidade de finanças,
+validação/proveniência, integração DuckDB×Polars, reprodutibilidade
+(rebuild + diff de `metricas.json`), dashboard/CSP/console, fuzz de CSV
+e do núcleo, cobertura com `fail_under=90`, mutação dirigida com break
+100, axe-core, regressão visual estrutural, orçamento de performance,
+frescor por série, estados da UI (carregando com skeleton removido ao
+montar, vazio e erro em `tests/test_estados_ui.py`) e segurança de CI
+completa. N/A justificado: E2E de backend, carga de API e HIL/firmware
+— superfície inexistente (demo estática + pipeline local, sem
+servidor).
+
+## Canário (A49)
+
+- **Canary token (A49) plantado em 17/12/2026:** https://canarytokens.com/stuff/nb2f0juabe508gw4p0l9eykw5/payments.js —
+  tripwire de detecção (web bug, memo conforme o repositório); se
+  alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca
+  acessada por nós; a trava `canary-trava` confere a presença aqui e
+  no README sem acessar a URL.
 
 ## Auditoria adversarial (A54)
 

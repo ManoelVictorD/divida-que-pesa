@@ -45,7 +45,10 @@
     livre em outubro/2026, recorde desde 2011 (mesmo estudo). É o
     sinal de que o peso já virou atraso.</p></article>
   </div>
-  <div id="grafico-manchete" role="img" aria-label="Gráfico anotado dos três números da manchete"></div>
+  <div id="grafico-manchete" role="img" aria-label="Gráfico anotado dos três números da manchete">
+    <p class="carregando" role="status">Carregando os números da manchete…</p>
+    <div class="carregando-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
   <p class="nota">Cada número carrega fonte e data na tabela de séries
   abaixo. Série sem fonte confirmada não entra como fato: taxa por
   modalidade, por exemplo, está declarada como lacuna — no simulador,
@@ -62,7 +65,9 @@
   </label>
   <div class="grade-dividas" id="grade-dividas"></div>
   <p id="erro-simulador" class="erro" aria-live="polite"></p>
-  <div id="resultado" aria-live="polite"></div>
+  <div id="resultado" aria-live="polite">
+    <p class="carregando" role="status">Carregando o simulador…</p>
+  </div>
   <div id="grafico-ranking" role="img" aria-label="Gráfico de barras dos juros por mês de cada dívida"></div>
   <div class="acoes">
     <button id="exportar-csv" type="button">Exportar CSV</button>

@@ -51,6 +51,8 @@ function barra(container, rotulo, valorTexto, fracao, nota, tinta) {
 function graficoManchete() {
   var alvo = document.getElementById('grafico-manchete');
   if (!alvo) return;
+  // Remove o skeleton de carregamento do HTML ao montar o gráfico real.
+  alvo.textContent = '';
   barra(alvo, 'Famílias endividadas — nov/2026 (Peic/CNC)', '81,8%',
     0.818, 'Projeção para dez/2026: 82% (projeção, não fato realizado).');
   barra(alvo, 'Juros sobre a renda — recorde desde 2005 (BCB/PNAD, 06/12/2026)',

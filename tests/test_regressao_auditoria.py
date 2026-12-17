@@ -29,7 +29,9 @@ def test_gitleaks_extend_e_trufflehog():
 
 def test_dependabot_cooldown_e_codeowners():
     dep = _ler(".github/dependabot.yml")
-    assert dep.count("cooldown:") == 2 and "default-days: 7" in dep
+    # pip + npm (tools-axe) + github-actions, todos com cooldown de 7 dias
+    assert dep.count("cooldown:") == 3 and "default-days: 7" in dep
+    assert "package-ecosystem: npm" in dep
     assert "@ManoelVictorD" in _ler(".github/CODEOWNERS")
 
 
@@ -44,7 +46,7 @@ def test_sem_residuo_do_modelo():
     proibidos = ("aluguel", "igp-m", "ivar", "ir-duas-rendas",
                  "ir_duas_rendas", "holerite")
     for caminho in RAIZ.rglob("*"):
-        if caminho.is_file() and caminho.name != "test_regressao_auditoria.py" and ".git" not in caminho.parts and ".venv" not in caminho.parts and \
+        if caminho.is_file() and caminho.name != "test_regressao_auditoria.py" and ".git" not in caminho.parts and "node_modules" not in caminho.parts and not any(parte.startswith(".venv") for parte in caminho.parts) and \
                 caminho.suffix in (".py", ".md", ".html", ".js", ".css",
                                    ".csv", ".json", ".yml", ".toml"):
             texto = caminho.read_text("utf-8", errors="ignore").lower()

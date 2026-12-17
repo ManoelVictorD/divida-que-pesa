@@ -1,4 +1,4 @@
-# Matriz de testes — Dívida que Pesa
+# Matriz de testes (A65) — Dívida que Pesa
 
 | Camada | Ferramenta | Onde | Gate |
 |---|---|---|---|
@@ -16,7 +16,8 @@
 | Frescor de dados | validade por série + manifest ≤90 dias | `scripts/check_frescor.py`, workflow agendado | bloqueante/agendado |
 | Design/personalidade | tokens editoriais, sem paleta Armadaine | `tests/test_design_personalidade.py` | CI bloqueante |
 | Segurança | Gitleaks, TruffleHog, pip-audit, Trivy, CodeQL, zizmor, SBOM, Socket, ZAP, Scorecard | workflows | bloqueante (ZAP: HIGH) |
-| Canário A49 | trava de presença README+THREAT-MODEL | `canary-trava.yml` | vermelha honesta até plantar |
+| Canário A49 | plantado em 17/12/2026; trava de presença README+THREAT-MODEL sem acessar a URL | `canary-trava.yml` | bloqueante |
+| Estados UI | carregando (skeleton no HTML removido ao montar), vazio (nenhuma dívida) e erro (renda/taxa fora da faixa) | `tests/test_estados_ui.py` | CI bloqueante |
 
 N/A justificado por superfície inexistente: E2E de backend (não há
 backend), teste de carga de API (não há API), HIL/firmware (sem

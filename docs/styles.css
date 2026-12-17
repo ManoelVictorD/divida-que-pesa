@@ -81,3 +81,11 @@ a{color:var(--vermelho-escuro)}
   .barra-rotulo{flex-direction:column;gap:0}
   h2{font-size:1.4rem}
 }
+
+.carregando{font-weight:bold;color:var(--vermelho-escuro)}
+.carregando-skeleton{display:grid;gap:.6rem;margin:.8rem 0}
+.carregando-skeleton span{display:block;height:1.35rem;background:#e9dfc9;animation:carregando-pulso 1.2s ease-in-out infinite alternate}
+.carregando-skeleton span:nth-child(2){width:72%}
+.carregando-skeleton span:nth-child(3){width:54%}
+@keyframes carregando-pulso{from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.carregando-skeleton span{animation:none}}

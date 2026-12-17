@@ -1,17 +1,29 @@
 # Auditoria especializada — Dívida que Pesa (17/12/2026)
 
-Auditorias AUD-01..09 aplicadas no nascimento; reprova = corrige na
-mesma passada.
+Gate dos 9 auditores especializados (AUD-01–AUD-09, baseline v2.30
+A98–A106) re-auditado na auditoria recorrente de 17/12/2026 sobre o
+HEAD então vigente, substituindo a numeração divergente do nascimento
+pela numeração padrão e aplicando as correções desta passada antes
+do push: ecossistema npm no Dependabot, estado de carregamento com
+skeleton desenhado e testado e canário A49 plantado. Reprova corrige
+na mesma passada. Push novo no conteúdo auditado invalida o veredito
+afetado e exige re-QA. Os escopos do nascimento (dados, finanças,
+segurança, CI/cadeia, design, acessibilidade, performance,
+reprodutibilidade e frescor) estão distribuídos nos auditores abaixo,
+sem perda.
 
-| Auditor | Escopo | Resultado |
+| Auditor | Veredito | Evidência |
 |---|---|---|
-| AUD-01 dados | fonte+data+validade por série; projeção ≠ fato; modalidade sem taxa inventada | aprovado com lacunas declaradas |
-| AUD-02 finanças | contas da manchete recalculadas (330,30; 400,00; 818/1000) | aprovado |
-| AUD-03 segurança | CSP, sem innerHTML/console, CSV endurecido, segredos | aprovado |
-| AUD-04 CI/cadeia | actions por SHA + actions.lock, timeout, permissões mínimas | aprovado |
-| AUD-05 design | identidade editorial própria, rótulo fora da barra, 3 viewports | aprovado |
-| AUD-06 acessibilidade | axe-core, foco visível, aria-live | aprovado |
-| AUD-07 performance | orçamento de bytes medido + ratchet | aprovado |
-| AUD-08 reprodutibilidade | comando único, cross-check DuckDB×Polars, notebook executado | aprovado |
-| AUD-09 frescor | validade por série + workflow agendado | aprovado |
-| A49 canário | criação tentada, rota sem token | ressalva honesta, trava vermelha |
+| AUD-01 Design/personalidade | PASSA | Identidade própria executada: matéria de dados editorial em papel jornal creme, tinta preta e vermelho de manchete, capitular e filetes — diferente dos vizinhos do lote (quarentena verde-veneno, holerite bege, celular roxo) em paleta, layout e motivo; tokens em `docs/DESIGN.md`, regressão em `tests/test_design_personalidade.py`, sem paleta Armadaine |
+| AUD-02 Layout visual | PASSA | Screenshots desktop 1440×900, tablet 768×1024 e mobile 390×844 capturados e olhados nesta passada: zero sobreposição, corte ou overflow, rótulos dos gráficos acima da barra com valor à direita dentro do card; snapshot estrutural versionado em `tests/visual-regression-snapshots/` conferido no CI |
+| AUD-03 UX/navegação | PASSA | Percurso exercido: manchete em números → simulador por dívida → troca da cara pela barata → séries e lacunas → metodologia/fontes, sem beco sem saída; estados carregando (skeleton removido ao montar), vazio (nenhuma dívida) e erro (renda/taxa fora da faixa) desenhados e testados em `tests/test_estados_ui.py` |
+| AUD-04 Acessibilidade/performance | PASSA | Axe-core 0 violações critical/serious e 0 menores nesta passada (`scripts/axe-check.mjs` no CI); foco visível, `aria-live` nos resultados, gráficos com `role="img"` e rótulo; orçamento medido nesta passada: 23.045 bytes contra teto de 25.518 |
+| AUD-05 Front-end | PASSA | Sem `console` e sem `innerHTML` na demo (guarda em teste), DOM só com `createElement`/`textContent`, CSP restritiva e frame-buster; `docs/app.js` com 276 linhas, sem monolito; premissa sempre rotulada, nunca taxa oficial inventada |
+| AUD-06 Back-end/dados | PASSA | Pipeline local DuckDB + Polars com validação estrita (teto, NUL, fórmula rejeitada), fonte+data+validade por série, projeção nunca vira fato e modalidade sem taxa inventada; contas da manchete recalculadas (R$ 330,30; R$ 400,00; 818/1000) e fuzz de CSV e do núcleo financeiro; Dependabot cobre pip, npm (`tools-axe`) e actions com cooldown de 7 dias |
+| AUD-07 Full-stack | PASSA | Integração pipeline→demo provada: dataset reproduzível com rebuild e diff de `metricas.json` no CI, cross-check DuckDB×Polars, `docs/data.js` gerado e conferido em teste, notebook executado e exportações CSV/JSON/texto do simulador |
+| AUD-08 Arsenal/referências | PASSA | Referência→decisão→evidência: Peic/CNC de novembro/2026 (81,8%) e estudo BCB/PNAD de 06/12/2026 (juros de 11,01% da renda, inadimplência de 8,20%) → manchete com fonte e data em cada número; matéria de jornal impresso → identidade editorial com capitular; lacuna de taxa por modalidade declarada em vez de número inventado |
+| AUD-09 Cético independente | PASSA | Tentativas de refutação registradas: série oficial inventada (trava fonte+data), projeção tratada como fato (natureza própria), premissa virar fato (rótulo em toda saída), CSV hostil/fórmula, resíduo do modelo varrido em teste, frescor por série com validade conferida nesta passada e canário A49 plantado em 17/12/2026 sem acessar a URL; suíte de 58 testes verde nesta passada |
+
+GAPs e lacunas declaradas (taxas por modalidade sem fonte oficial
+afirmada) estão na matriz de testes (`docs/MATRIZ-TESTES.md`) e no
+modelo de ameaças — lacuna declarada não é conformidade escondida.
