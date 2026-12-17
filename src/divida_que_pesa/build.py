@@ -11,6 +11,7 @@ import hashlib
 import json
 import statistics
 from pathlib import Path
+from typing import cast
 
 from . import __version__
 from .finance import (FATOS, conferir_fatos, economia_da_troca,
@@ -100,12 +101,15 @@ def cross_check(simulacoes: list[dict]) -> dict:
     tabela = pl.DataFrame([
         {"rotulo": s["rotulo"], "pct": s["pct_renda_em_juros"],
          "juros": s["juros_mes_total"]} for s in simulacoes])
-    mediana_polars = float(tabela["pct"].median())
+    mediana_polars = float(cast(float, tabela["pct"].median() or 0.0))
     con = duckdb.connect(":memory:")
     con.register("sim", tabela.to_arrow())
-    mediana_duck, maior_rotulo, maior_pct = con.execute(
+    linha = con.execute(
         "SELECT median(pct), arg_max(rotulo, pct), max(pct) FROM sim"
     ).fetchone()
+    if linha is None:
+        raise RuntimeError("cross-check DuckDB x Polars sem resultado")
+    mediana_duck, maior_rotulo, maior_pct = linha
     if abs(mediana_polars - float(mediana_duck)) > 1e-9:
         raise RuntimeError("cross-check DuckDB × Polars divergiu (mediana)")
     return {"mediana_pct_renda_em_juros": round(mediana_polars, 4),

@@ -15,6 +15,7 @@ nasce "a verificar" e a taxa é premissa editável de quem simula.
 from __future__ import annotations
 
 import math
+from typing import Any
 
 FATOS = {
     "peic_endividadas_nov2026_pct": 81.8,
@@ -126,8 +127,8 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
     renda = _numero(renda_mensal, "renda_mensal")
     if renda <= 0:
         raise ValueError("renda_mensal deve ser maior que zero")
-    linhas = []
-    vistos = set()
+    linhas: list[dict[str, Any]] = []
+    vistos: set[str] = set()
     for divida in dividas:
         if not isinstance(divida, dict):
             raise ValueError("cada dívida deve ser um dict")
@@ -153,15 +154,15 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
         })
     if not linhas:
         raise ValueError("informe ao menos uma dívida")
-    total_juros = round(sum(l["juros_mes"] for l in linhas), 2)
+    total_juros = round(sum(float(l["juros_mes"]) for l in linhas), 2)
     for linha in linhas:
         linha["pct_dos_juros"] = (
-            round(linha["juros_mes"] / total_juros * 100, 4)
+            round(float(linha["juros_mes"]) / total_juros * 100, 4)
             if total_juros > 0 else 0.0)
-    ranking = sorted(linhas, key=lambda l: (-l["juros_mes"], l["modalidade"]))
+    ranking = sorted(linhas, key=lambda l: (-float(l["juros_mes"]), str(l["modalidade"])))
     return {
         "renda_mensal": renda,
-        "saldo_total": round(sum(l["saldo"] for l in linhas), 2),
+        "saldo_total": round(sum(float(l["saldo"]) for l in linhas), 2),
         "juros_mes_total": total_juros,
         "juros_12_meses_total": round(total_juros * 12, 2),
         "pct_renda_em_juros": round(total_juros / renda * 100, 4),

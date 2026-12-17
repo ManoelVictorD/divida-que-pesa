@@ -1,5 +1,10 @@
 # Changelog
 
+## Fechamento da quíntupla — 2026-12-17
+
+- mypy real no CI com tipos corrigidos, actions alinhadas ao lote (checkout v7, setup-python v6, CodeQL v4, gitleaks v3) com actions.lock atualizado.
+- `docs/ESPECIALISTAS.md` ESP-01–21 e `docs/ARSENAL-2026-12-17.md`.
+
 ## 1.0.1 — 2026-12-17
 
 - Correção da auditoria quíntupla (passadas 3/4, 5.1): Peic/CNC com URL primária oficial da CNC (divulgação de 09/12/2026); estudo de juros/inadimplência identificado como Costa Nova Associados (terceiros, séries BCB/PNAD) com URL e natureza rebaixada para "registrada" — série "oficial" agora exige fonte oficial com URL https na validação; FATOS com cross-check contra series.csv no build (divergência reprova) e dashboard/relatório derivados dos fatos do pipeline, sem número duplicado à mão; referência/validade estritas (mês válido, sem data futura, validade ≤366 dias).

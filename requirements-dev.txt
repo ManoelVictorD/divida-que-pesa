@@ -7,3 +7,4 @@ nbconvert==7.17.2
 ipykernel==6.29.5
 jupyter_client==8.6.3
 coverage==7.18.0
+mypy==2.5.0

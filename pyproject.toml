@@ -23,6 +23,7 @@ dev = [
     "nbconvert==7.17.2",
     "ipykernel==6.29.5",
     "jupyter_client==8.6.3",
+    "mypy==2.5.0",
 ]
 
 [tool.setuptools.packages.find]
@@ -39,3 +40,9 @@ source = ["src/divida_que_pesa"]
 [tool.coverage.report]
 fail_under = 90
 show_missing = true
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+mypy_path = "src"
