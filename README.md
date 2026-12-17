@@ -4,7 +4,7 @@
 (Peic/CNC), com projeção de recorde de 82% em dezembro. Os juros
 consomem 11,01% da renda das famílias — recorde desde 2005 — e a
 inadimplência do crédito livre chegou a 8,20% em outubro/2026,
-recorde desde 2011 (estudo com séries do BCB e da PNAD,
+recorde desde 2011 (estudo de terceiros com séries do BCB e da PNAD, natureza registrada,
 06/12/2026). Numa renda de R$ 3.000, os juros são R$ 330,30/mês.
 Aqui você descobre qual dívida pesa mais por real de renda — com
 fonte e data em cada número.**
@@ -46,7 +46,7 @@ simulador de troca e de quitação; notebook e exportação.
 |---|---|
 | Famílias endividadas, nov/2026 (Peic/CNC) | 81,8% (818 em cada 1.000) |
 | Projeção Peic/CNC para dez/2026 | 82% (projeção, +0,2 p.p.) |
-| Juros sobre a renda (estudo BCB/PNAD, 06/12/2026) | 11,01% — recorde desde 2005 |
+| Juros sobre a renda (estudo com séries BCB/PNAD, 06/12/2026, registrada) | 11,01% — recorde desde 2005 |
 | Juros numa renda de R$ 3.000 | R$ 330,30/mês · R$ 3.963,60/ano |
 | Inadimplência do crédito livre, out/2026 | 8,20% — recorde desde 2011 |
 | Exemplo de troca R$ 5.000: 10,00%/mês → 2,00%/mês (premissas) | economia de R$ 400,00/mês |

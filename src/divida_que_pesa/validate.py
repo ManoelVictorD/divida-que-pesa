@@ -1,8 +1,10 @@
 """Validação estrita dos CSVs de entrada (fuzz-friendly).
 
 Travas centrais:
-- Série "oficial" exige valor, fonte registrada, data da fonte e
-  validade (frescor). Projeção é natureza própria, nunca oficial.
+- Série "oficial" exige valor, fonte do tipo oficial com URL https
+  primária, data da fonte e validade (frescor). Estudo de terceiros
+  sustenta no máximo natureza "registrada"; projeção é natureza
+  própria, nunca oficial.
 - Modalidade só afirma taxa com status oficial + fonte + data; sem
   fonte confirmada, taxa vazia e status "a_verificar" — proibido
   inventar taxa média de modalidade.
@@ -67,6 +69,8 @@ def _data(valor: str, ctx: str) -> date:
 
 
 def _numero(valor: str, ctx: str, minimo: float, maximo: float) -> float:
+    if not isinstance(valor, str) or not re.fullmatch(r"-?\d+(\.\d+)?", valor):
+        raise ErroValidacao(f"{ctx}: não numérico {valor!r}")
     try:
         numero = float(valor)
     except (TypeError, ValueError) as exc:
@@ -86,6 +90,8 @@ def validar_fontes(linhas: list[dict]) -> dict[str, dict]:
             raise ErroValidacao(f"fonte duplicada: {fid}")
         if linha["url"] and not linha["url"].startswith("https://"):
             raise ErroValidacao(f"{fid}: URL não é https")
+        if linha["tipo"] == "oficial" and not linha["url"].startswith("https://"):
+            raise ErroValidacao(f"{fid}: fonte oficial exige URL primária https")
         _data(linha["data_acesso"], fid)
         if linha["tipo"] not in {"oficial", "premissa_aprovada",
                                  "referencia_geral"}:
@@ -110,17 +116,30 @@ def validar_series(linhas: list[dict], fontes: dict,
         vistos.add(chave)
         if not re.fullmatch(r"[a-z][a-z0-9_]{2,60}", linha["serie"]):
             raise ErroValidacao(f"série inválida: {linha['serie']!r}")
-        if not re.fullmatch(r"\d{4}(-\d{2})?", linha["referencia"]):
+        if not re.fullmatch(r"\d{4}(-(0[1-9]|1[0-2]))?", linha["referencia"]):
             raise ErroValidacao(f"referência inválida: {linha['referencia']!r}")
-        if linha["natureza"] not in {"oficial", "projecao"}:
+        if linha["natureza"] not in {"oficial", "projecao", "registrada"}:
             raise ErroValidacao(f"{chave}: natureza inválida")
         valor = _numero(linha["valor_pct"], str(chave), 0, 100)
         if linha["fonte_id"] not in fontes:
             raise ErroValidacao(f"{chave}: sem fonte registrada")
+        fonte = fontes[linha["fonte_id"]]
+        if linha["natureza"] == "oficial" and (
+                fonte.get("tipo") != "oficial"
+                or not str(fonte.get("url", "")).startswith("https://")):
+            raise ErroValidacao(
+                f"{chave}: série oficial exige fonte oficial com URL primária")
+        if linha["natureza"] in {"projecao", "registrada"} and not str(
+                fonte.get("url", "")).startswith("https://"):
+            raise ErroValidacao(f"{chave}: série sem URL de fonte registrada")
         data_fonte = _data(linha["data_fonte"], str(chave))
         validade = _data(linha["validade_ate"], str(chave))
+        if data_fonte > hoje:
+            raise ErroValidacao(f"{chave}: data_fonte no futuro")
         if validade < data_fonte:
             raise ErroValidacao(f"{chave}: validade antes da fonte")
+        if (validade - data_fonte).days > 366:
+            raise ErroValidacao(f"{chave}: validade longa demais (>366 dias)")
         if not linha["rotulo"] or not linha["nota"]:
             raise ErroValidacao(f"{chave}: rótulo/nota vazios")
         saida.append({**linha, "valor_pct": valor,
@@ -144,6 +163,11 @@ def validar_modalidades(linhas: list[dict], fontes: dict) -> list[dict]:
             taxa = _numero(linha["taxa_mensal_pct"], modalidade, 0, 100)
             if linha["fonte_id"] not in fontes:
                 raise ErroValidacao(f"{modalidade}: oficial sem fonte")
+            fonte = fontes[linha["fonte_id"]]
+            if fonte.get("tipo") != "oficial" or not str(
+                    fonte.get("url", "")).startswith("https://"):
+                raise ErroValidacao(
+                    f"{modalidade}: oficial exige fonte oficial com URL primária")
             _data(linha["data_fonte"], modalidade)
         elif linha["status"] == "a_verificar":
             if linha["taxa_mensal_pct"] or linha["fonte_id"] or linha["data_fonte"]:

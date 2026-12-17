@@ -53,13 +53,22 @@ function graficoManchete() {
   if (!alvo) return;
   // Remove o skeleton de carregamento do HTML ao montar o gráfico real.
   alvo.textContent = '';
-  barra(alvo, 'Famílias endividadas — nov/2026 (Peic/CNC)', '81,8%',
-    0.818, 'Projeção para dez/2026: 82% (projeção, não fato realizado).');
-  barra(alvo, 'Juros sobre a renda — recorde desde 2005 (BCB/PNAD, 06/12/2026)',
-    '11,01%', 0.1101,
-    'De cada R$ 1.000 de renda, R$ 110,10 vão para juros.', true);
-  barra(alvo, 'Inadimplência do crédito livre — out/2026, recorde desde 2011',
-    '8,20%', 0.082, 'O peso já virou atraso para parte das famílias.');
+  // Valores derivados de window.DADOS (pipeline), nunca duplicados à
+  // mão: divergência FATOS x séries reprova o build (auditoria 5.1).
+  var fatos = DADOS.fatos || {};
+  barra(alvo, 'Famílias endividadas — nov/2026 (Peic/CNC, oficial)',
+    pct(fatos.peic_endividadas_nov2026_pct, 1),
+    fatos.peic_endividadas_nov2026_pct / 100,
+    'Projeção para dez/2026: ' + pct(fatos.peic_projecao_dez2026_pct, 0) +
+    ' (projeção, não fato realizado).');
+  barra(alvo, 'Juros sobre a renda — recorde desde 2005 (estudo com séries BCB/PNAD, 06/12/2026)',
+    pct(fatos.juros_sobre_renda_pct), fatos.juros_sobre_renda_pct / 100,
+    'De cada R$ 1.000 de renda, ' + brl(fatos.juros_sobre_renda_pct * 10) +
+    ' vão para juros.', true);
+  barra(alvo, 'Inadimplência do crédito livre — out/2026, recorde desde 2011 (registrada)',
+    pct(fatos.inadimplencia_credito_livre_out2026_pct),
+    fatos.inadimplencia_credito_livre_out2026_pct / 100,
+    'O peso já virou atraso para parte das famílias.');
 }
 
 function montarDividas() {
@@ -121,7 +130,7 @@ function calcular() {
     veredito.textContent = 'Os juros somam ' + brl(total) + '/mês — ' +
       pct(pctRenda) + ' da renda de ' + brl(renda) + ' (' +
       brl(total * 12) + ' em 12 meses). A referência registrada é ' +
-      '11,01% da renda (estudo BCB/PNAD, 06/12/2026). Quem mais pesa: ' +
+      pct((DADOS.fatos || {}).juros_sobre_renda_pct) + ' da renda (estudo com séries BCB/PNAD, 06/12/2026). Quem mais pesa: ' +
       linhas[0].rotulo + ', com ' + brl(linhas[0].juros) + '/mês (' +
       pct(linhas[0].juros / renda * 100) + ' da renda).';
   }
@@ -247,7 +256,7 @@ function exportar(formato) {
   } else {
     var texto = 'Dívida que Pesa — juros de ' + brl(r.total) + '/mês = ' +
       pct(r.pctRenda) + ' da renda de ' + brl(r.renda) +
-      ' (referência registrada: 11,01% — estudo BCB/PNAD, 06/12/2026).\n' +
+      ' (referência registrada — estudo com séries BCB/PNAD, 06/12/2026).\n' +
       r.linhas.map(function (l) {
         return '- ' + l.rotulo + ': ' + brl(l.juros) + '/mês (' +
           pct(l.juros / r.renda * 100) + ' da renda; taxa ' + pct(l.taxa) +

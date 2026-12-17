@@ -13,8 +13,9 @@ import statistics
 from pathlib import Path
 
 from . import __version__
-from .finance import (FATOS, economia_da_troca, familias_endividadas,
-                      juros_sobre_renda, peso_das_dividas)
+from .finance import (FATOS, conferir_fatos, economia_da_troca,
+                      familias_endividadas, juros_sobre_renda,
+                      peso_das_dividas)
 from .validate import (ler_csv, validar_a_verificar, validar_cenarios,
                        validar_fontes, validar_modalidades,
                        validar_parametros, validar_series)
@@ -40,10 +41,12 @@ COLUNAS = {
 
 def carregar() -> dict:
     fontes = validar_fontes(ler_csv(RAW / "fontes.csv", COLUNAS["fontes.csv"]))
+    series = validar_series(
+        ler_csv(RAW / "series.csv", COLUNAS["series.csv"]), fontes)
+    conferir_fatos(series)  # FATOS x séries: divergência reprova o build
     return {
         "fontes": fontes,
-        "series": validar_series(
-            ler_csv(RAW / "series.csv", COLUNAS["series.csv"]), fontes),
+        "series": series,
         "modalidades": validar_modalidades(
             ler_csv(RAW / "modalidades.csv", COLUNAS["modalidades.csv"]),
             fontes),
@@ -154,6 +157,9 @@ def build() -> dict:
                 1 for s in dados["series"] if s["natureza"] == "oficial"),
             "series_projecao": sum(
                 1 for s in dados["series"] if s["natureza"] == "projecao"),
+            "series_registradas": sum(
+                1 for s in dados["series"] if s["natureza"] == "registrada"),
+            "fatos_conferidos": conferir_fatos(dados["series"])["fatos_conferidos"],
             "mediana_python_pct": round(statistics.median(
                 s["pct_renda_em_juros"] for s in simulacoes), 4),
         },

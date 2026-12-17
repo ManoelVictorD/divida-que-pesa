@@ -12,7 +12,9 @@ def test_build_metricas_e_cross_check():
     assert m["derivados"]["exemplo_renda"]["juros_mes"] == 330.30
     assert m["derivados"]["troca_exemplo"]["economia_mes"] == 400.0
     assert m["derivados"]["projecao_menos_realizado_pp"] == 0.2
-    assert m["agregados"]["series_oficiais"] == 3
+    assert m["agregados"]["series_oficiais"] == 1
+    assert m["agregados"]["series_registradas"] == 2
+    assert m["agregados"]["fatos_conferidos"] == 4
     assert m["agregados"]["series_projecao"] == 1
     assert m["agregados"]["modalidades_a_verificar"] == 6
     assert m["agregados"]["mediana_pct_renda_em_juros"] == \

@@ -75,17 +75,17 @@ def render() -> Path:
 <header>
 <p class="chapeu">Matéria de dados · endividamento das famílias</p>
 <h1>Dívida que <span>Pesa</span></h1>
-<p>81,8% das famílias endividadas em novembro/2026 (Peic/CNC), juros
-em 11,01% da renda — recorde desde 2005 — e inadimplência do crédito
-livre em 8,20% em outubro/2026, recorde desde 2011 (estudo com séries
-do BCB e da PNAD, 06/12/2026). Foto de {html.escape(m['gerado_em'])}.</p>
+<p>{formatar_pct(m['fatos']['peic_endividadas_nov2026_pct'], 1)} das famílias endividadas em novembro/2026 (Peic/CNC, fonte oficial), juros
+em {formatar_pct(m['fatos']['juros_sobre_renda_pct'])} da renda — recorde desde 2005 — e inadimplência do crédito
+livre em {formatar_pct(m['fatos']['inadimplencia_credito_livre_out2026_pct'])} em outubro/2026, recorde desde 2011 (estudo de terceiros com séries
+do BCB e da PNAD, 06/12/2026 — natureza registrada). Foto de {html.escape(m['gerado_em'])}.</p>
 </header>
 <main>
 <section class="kpis">
-<div class="kpi"><b>81,8%</b>famílias endividadas em nov/2026 (Peic/CNC);
-projeção de 82% para dez/2026</div>
+<div class="kpi"><b>{formatar_pct(m['fatos']['peic_endividadas_nov2026_pct'], 1)}</b>famílias endividadas em nov/2026 (Peic/CNC);
+projeção de {formatar_pct(m['fatos']['peic_projecao_dez2026_pct'], 0)} para dez/2026</div>
 <div class="kpi"><b>{formatar_brl(ex['juros_mes'])}</b>de juros por mês numa
-renda de {formatar_brl(ex['renda_mensal'])} a 11,01% da renda</div>
+renda de {formatar_brl(ex['renda_mensal'])} a {formatar_pct(m['fatos']['juros_sobre_renda_pct'])} da renda</div>
 <div class="kpi"><b>{formatar_brl(troca['economia_mes'])}</b>economia por mês
 no exemplo de troca de {formatar_brl(troca['saldo'])} de
 {formatar_pct(troca['taxa_atual_pct'])}/mês para

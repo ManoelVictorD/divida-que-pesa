@@ -15,9 +15,9 @@
       "valor_pct": 81.8,
       "natureza": "oficial",
       "fonte_id": "peic-cnc",
-      "data_fonte": "2026-12-15",
+      "data_fonte": "2026-12-09",
       "validade_ate": "2027-01-31",
-      "nota": "Novembro/2026; registro da análise de mercado de 15/12/2026 — conferir a divulgação Peic/CNC do mês antes de republicar",
+      "nota": "Novembro/2026; divulgação oficial Peic/CNC de 09/12/2026 conferida na fonte primária em 17/12/2026",
       "vencida": false
     },
     {
@@ -27,21 +27,21 @@
       "valor_pct": 82.0,
       "natureza": "projecao",
       "fonte_id": "peic-cnc",
-      "data_fonte": "2026-12-15",
+      "data_fonte": "2026-12-09",
       "validade_ate": "2027-01-31",
-      "nota": "Projeção de recorde para dezembro/2026 — nunca tratar como fato realizado",
+      "nota": "Projeção de recorde para dezembro/2026 na divulgação oficial da CNC — nunca tratar como fato realizado",
       "vencida": false
     },
     {
       "serie": "juros_sobre_renda",
       "rotulo": "Juros sobre a renda das famílias",
-      "referencia": "2026",
+      "referencia": "2026-09",
       "valor_pct": 11.01,
-      "natureza": "oficial",
+      "natureza": "registrada",
       "fonte_id": "estudo-bcb-pnad",
       "data_fonte": "2026-12-06",
       "validade_ate": "2027-03-31",
-      "nota": "Recorde da série desde 2005; estudo com séries do BCB e da PNAD publicado em 06/12/2026",
+      "nota": "Setembro/2026; recorde da série desde 2005 segundo estudo de terceiros (Costa Nova Associados) com séries do BCB/PNAD publicado em 06/12/2026 — natureza registrada (não oficial)",
       "vencida": false
     },
     {
@@ -49,11 +49,11 @@
       "rotulo": "Inadimplência do crédito livre",
       "referencia": "2026-10",
       "valor_pct": 8.2,
-      "natureza": "oficial",
+      "natureza": "registrada",
       "fonte_id": "estudo-bcb-pnad",
       "data_fonte": "2026-12-06",
       "validade_ate": "2027-02-28",
-      "nota": "Outubro/2026; recorde desde 2011 segundo o estudo com séries do BCB e da PNAD de 06/12/2026",
+      "nota": "Outubro/2026; recorde desde 2011 segundo estudo de terceiros com séries do BCB/PNAD de 06/12/2026 — natureza registrada (não oficial)",
       "vencida": false
     }
   ],
@@ -118,17 +118,17 @@
       "fonte_id": "peic-cnc",
       "nome": "Peic/CNC — Pesquisa de Endividamento e Inadimplência do Consumidor",
       "tipo": "oficial",
-      "url": "",
-      "data_acesso": "2026-12-15",
-      "nota": "81.8% das famílias endividadas em novembro/2026 e projeção de 82% em dezembro/2026 conforme análise de mercado registrada em 15/12/2026; URL da divulgação a registrar na próxima curadoria"
+      "url": "https://portaldocomercio.org.br/acoes-institucionais/cnc-endividamento-volta-a-subir-e-atinge-818-dos-brasileiros-em-novembro/",
+      "data_acesso": "2026-12-17",
+      "nota": "Divulgação oficial da CNC de 09/12/2026 conferida na fonte primária em 17/12/2026: 81.8% das famílias endividadas em novembro/2026 e projeção de 82% em dezembro/2026"
     },
     {
       "fonte_id": "estudo-bcb-pnad",
-      "nome": "Estudo com séries do BCB e da PNAD sobre juros e renda",
-      "tipo": "oficial",
-      "url": "",
-      "data_acesso": "2026-12-06",
-      "nota": "Publicado em 06/12/2026: juros em 11.01% da renda (recorde desde 2005) e inadimplência do crédito livre em 8.20% em outubro/2026 (recorde desde 2011); URL a registrar na próxima curadoria"
+      "nome": "Estudo Costa Nova Associados com séries do BCB (SGS) e da PNAD/IBGE sobre juros e renda",
+      "tipo": "referencia_geral",
+      "url": "https://cnassociados.com.br/estudos-e-indicadores/",
+      "data_acesso": "2026-12-17",
+      "nota": "Estudo de terceiros publicado em 06/12/2026 a partir de séries públicas do BCB e da PNAD — não é divulgação oficial do BCB; juros em 11.01% da renda (set/2026; recorde desde 2005) e inadimplência do crédito livre em 8.20% em outubro/2026 (recorde desde 2011); rótulo rebaixado para registrada"
     },
     {
       "fonte_id": "premissa-simulacao",
@@ -161,11 +161,6 @@
       "impacto": "Permite gráfico de trajetória em vez de só o recorde pontual"
     },
     {
-      "item": "url-fontes",
-      "descricao": "URLs oficiais das divulgações Peic/CNC e do estudo BCB/PNAD registradas em fontes.csv",
-      "impacto": "Proveniência clicável de cada número"
-    },
-    {
       "item": "comprometimento-renda",
       "descricao": "Comprometimento de renda com serviço da dívida (juros mais amortização) com fonte e data",
       "impacto": "Separa o peso dos juros do peso da parcela inteira"
@@ -179,12 +174,12 @@
     "meses_troca_exemplo": 12.0
   },
   "hashes_sha256_raw": {
-    "a_verificar.csv": "6fd393b8fadae6ef02c9ab8fe7b0ff4fac799d1f0780b322f31f93a8c5ae5cce",
+    "a_verificar.csv": "a39ccbd2dccb83335b3efca5128ef15494e52397186333c565454e3e0acb98c9",
     "cenarios.csv": "2280c103caa8ee0ef48f9ac0a8bb5eb754446a2d67dd31c1e51926162bd5b00b",
-    "fontes.csv": "e30138df4bfb6567d4fc1e71639b182861df52893f0e3372fd2f45f67aef4a35",
+    "fontes.csv": "196eb9d60b47375d0256ca333c16e09b4b8e3ccfeaf22492eadeb3df7d4c9d26",
     "modalidades.csv": "4d5b639b675e4c5cd61f2fe684475f69eb140dfc54628ea3d7cbfc785ba99f4c",
     "parametros.csv": "86bf1395a0e1fc900a3562529e7458323f1b47465110bb712e043a6acc85b0b1",
-    "series.csv": "0d577e6f8680c079c6f7879229a901714377ccfc21cf35eb9515b45f1907cfa1"
+    "series.csv": "94ee128a1208062fcc37cc371930435d26cd302e20ee378e906c516f2274b9f1"
   },
   "derivados": {
     "juros_por_1000_de_renda": {
@@ -602,8 +597,10 @@
     "maior_pct_renda_em_juros": 28.44,
     "cenarios_sinteticos": 8,
     "modalidades_a_verificar": 6,
-    "series_oficiais": 3,
+    "series_oficiais": 1,
     "series_projecao": 1,
+    "series_registradas": 2,
+    "fatos_conferidos": 4,
     "mediana_python_pct": 17.8333
   }
 }

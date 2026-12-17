@@ -23,6 +23,33 @@ FATOS = {
     "inadimplencia_credito_livre_out2026_pct": 8.20,
 }
 
+# Cada fato aponta para a série (serie, referencia) que o sustenta.
+# conferir_fatos reprova divergência FATOS x series.csv: editar um
+# lado só nunca deriva em silêncio (auditoria 17/12, achado 5.1).
+FATOS_SERIES = {
+    "peic_endividadas_nov2026_pct": ("peic_endividadas", "2026-11"),
+    "peic_projecao_dez2026_pct": ("peic_projecao", "2026-12"),
+    "juros_sobre_renda_pct": ("juros_sobre_renda", "2026-09"),
+    "inadimplencia_credito_livre_out2026_pct": (
+        "inadimplencia_credito_livre", "2026-10"),
+}
+
+
+def conferir_fatos(series, fatos=None) -> dict:
+    """Cross-check FATOS contra as séries validadas; divergência reprova."""
+    fatos = FATOS if fatos is None else fatos
+    por_chave = {(s["serie"], s["referencia"]): s["valor_pct"] for s in series}
+    divergencias = []
+    for fato, chave in FATOS_SERIES.items():
+        if chave not in por_chave:
+            divergencias.append(f"{fato}: série {chave} ausente")
+        elif abs(float(fatos[fato]) - float(por_chave[chave])) > 1e-9:
+            divergencias.append(
+                f"{fato}={fatos[fato]} diverge da série {chave}={por_chave[chave]}")
+    if divergencias:
+        raise ValueError("FATOS x séries divergem: " + "; ".join(divergencias))
+    return {"fatos_conferidos": len(FATOS_SERIES), "divergencias": 0}
+
 MODALIDADES = (
     "cartao_rotativo",
     "cartao_parcelado",
@@ -216,7 +243,7 @@ def exportar_texto(resultado: dict) -> str:
         f"({formatar_pct(resultado['pct_renda_em_juros'])} da renda; "
         f"referência registrada: "
         f"{formatar_pct(resultado['referencia_juros_renda_pct'])} — "
-        "estudo BCB/PNAD, 06/12/2026)",
+        "estudo Costa Nova Associados com séries BCB/PNAD, 06/12/2026)",
     ]
     for linha in resultado["ranking"]:
         linhas.append(

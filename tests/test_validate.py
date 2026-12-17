@@ -7,7 +7,11 @@ from divida_que_pesa.build import COLUNAS, RAW, carregar
 from divida_que_pesa.validate import (
     ErroValidacao, ler_csv, validar_modalidades, validar_series)
 
-FONTES = {"peic-cnc": {}, "estudo-bcb-pnad": {}}
+FONTES = {
+    "peic-cnc": {"tipo": "oficial", "url": "https://portaldocomercio.org.br/peic"},
+    "estudo-bcb-pnad": {"tipo": "referencia_geral",
+                        "url": "https://cnassociados.com.br/estudos-e-indicadores/"},
+}
 SERIE_OK = {"serie": "peic_endividadas", "rotulo": "x",
             "referencia": "2026-11", "valor_pct": "81.8",
             "natureza": "oficial", "fonte_id": "peic-cnc",
@@ -61,7 +65,7 @@ def test_modalidade_oficial_exige_fonte_e_data():
     linhas[0].update(status="oficial", taxa_mensal_pct="15.0")
     with pytest.raises(ErroValidacao):
         validar_modalidades(linhas, FONTES)
-    linhas[0].update(fonte_id="estudo-bcb-pnad", data_fonte="2026-12-06")
+    linhas[0].update(fonte_id="peic-cnc", data_fonte="2026-12-09")
     saida = validar_modalidades(linhas, FONTES)
     assert saida[0]["taxa_mensal_pct"] == 15.0
 
