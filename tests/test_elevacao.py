@@ -1,5 +1,6 @@
 """Piso de nascimento: snapshot visual estrutural, performance budget,
 anti-innerHTML, frescor por série e mutantes nomeados."""
+
 import json
 import re
 from datetime import date
@@ -10,8 +11,11 @@ RAIZ = Path(__file__).resolve().parents[1]
 
 def test_visual_regression_estrutura():
     html = (RAIZ / "docs/index.html").read_text(encoding="utf-8")
-    snap = json.loads((RAIZ / "tests/visual-regression-snapshots/"
-                       "index-estrutura.json").read_text(encoding="utf-8"))
+    snap = json.loads(
+        (RAIZ / "tests/visual-regression-snapshots/index-estrutura.json").read_text(
+            encoding="utf-8"
+        )
+    )
     assert re.findall(r'id="([^"]+)"', html) == snap["ids"]
     assert re.findall(r"<h([1-6])[ >]", html) == snap["titulos"]
     assert len(re.findall(r"<h1[ >]", html)) == snap["h1"]
@@ -28,8 +32,7 @@ def test_sem_innerhtml_nem_eval():
     for arquivo in (RAIZ / "docs").glob("*.js"):
         if arquivo.name == "data.js":
             continue
-        codigo = re.sub(r"/\*[\s\S]*?\*/", "",
-                        arquivo.read_text(encoding="utf-8"))
+        codigo = re.sub(r"/\*[\s\S]*?\*/", "", arquivo.read_text(encoding="utf-8"))
         codigo = re.sub(r"//.*$", "", codigo, flags=re.M)
         assert ".innerHTML" not in codigo, arquivo
         assert "document.write" not in codigo, arquivo
@@ -40,8 +43,7 @@ def test_frescor_manifest_e_series():
     dados = json.loads((RAIZ / "data/raw/manifest.json").read_text("utf-8"))
     idade = (date.today() - date.fromisoformat(dados["gerado_em"])).days
     assert 0 <= idade <= dados["validade_revisao_dias"]
-    metricas = json.loads(
-        (RAIZ / "data/processed/metricas.json").read_text("utf-8"))
+    metricas = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
     for serie in metricas["series"]:
         assert date.fromisoformat(serie["validade_ate"]) >= date.today()
 
@@ -55,7 +57,9 @@ def test_coverage_threshold_e_mutacao_break():
 
 def test_mutantes_finance():
     import pytest
+
     from divida_que_pesa.finance import economia_da_troca, juros_sobre_renda
+
     r = juros_sobre_renda(3000)
     assert r["juros_mes"] == 330.30
     assert abs(r["juros_12_meses"] - r["juros_mes"] * 12) < 0.01

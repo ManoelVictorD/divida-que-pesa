@@ -3,7 +3,11 @@
 Mutantes nomeados em copias temporarias; a suite alvo mata cada um.
 thresholds break = 100 (nenhum mutante vivo). Repo nao e tocado."""
 
-import os, shutil, subprocess, sys, tempfile
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THRESHOLDS = {"break": 100}
@@ -13,10 +17,30 @@ TEST_CMD = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider"] + [
     "tests/test_finance.py",
 ]
 MUTANTES = [
-    ["src/divida_que_pesa/finance.py", "juros_mes = round(renda * percentual / 100, 2)", "juros_mes = round(renda * percentual / 1000, 2)", "juros sobre renda dez vezes menor"],
-    ["src/divida_que_pesa/finance.py", '"juros_12_meses": round(juros_mes * 12, 2),', '"juros_12_meses": round(juros_mes * 11, 2),', "juros anuais com 11 meses"],
-    ["src/divida_que_pesa/finance.py", "economia_mes = round(juros_atual_mes - juros_novo_mes, 2)", "economia_mes = round(juros_novo_mes - juros_atual_mes, 2)", "economia da troca com sinal trocado"],
-    ["src/divida_que_pesa/finance.py", "if isinstance(valor, bool) or not isinstance(valor, (int, float)):", "if not isinstance(valor, (int, float)):", "bool aceito como numero"],
+    [
+        "src/divida_que_pesa/finance.py",
+        "juros_mes = round(renda * percentual / 100, 2)",
+        "juros_mes = round(renda * percentual / 1000, 2)",
+        "juros sobre renda dez vezes menor",
+    ],
+    [
+        "src/divida_que_pesa/finance.py",
+        '"juros_12_meses": round(juros_mes * 12, 2),',
+        '"juros_12_meses": round(juros_mes * 11, 2),',
+        "juros anuais com 11 meses",
+    ],
+    [
+        "src/divida_que_pesa/finance.py",
+        "economia_mes = round(juros_atual_mes - juros_novo_mes, 2)",
+        "economia_mes = round(juros_novo_mes - juros_atual_mes, 2)",
+        "economia da troca com sinal trocado",
+    ],
+    [
+        "src/divida_que_pesa/finance.py",
+        "if isinstance(valor, bool) or not isinstance(valor, (int, float)):",
+        "if not isinstance(valor, (int, float)):",
+        "bool aceito como numero",
+    ],
 ]
 
 

@@ -17,10 +17,8 @@ def test_build_metricas_e_cross_check():
     assert m["agregados"]["fatos_conferidos"] == 4
     assert m["agregados"]["series_projecao"] == 1
     assert m["agregados"]["modalidades_a_verificar"] == 6
-    assert m["agregados"]["mediana_pct_renda_em_juros"] == \
-        m["agregados"]["mediana_python_pct"]
-    gravado = json.loads(
-        (RAIZ / "data/processed/metricas.json").read_text("utf-8"))
+    assert m["agregados"]["mediana_pct_renda_em_juros"] == m["agregados"]["mediana_python_pct"]
+    gravado = json.loads((RAIZ / "data/processed/metricas.json").read_text("utf-8"))
     assert gravado["agregados"] == m["agregados"]
     assert (RAIZ / "data/processed/divida.duckdb").exists()
     assert (RAIZ / "data/processed/simulacoes.csv").exists()
@@ -34,17 +32,27 @@ def test_cenarios_sinteticos_declarados():
 
 
 def test_cross_check_direto():
-    simulacoes = simular_cenarios([{
-        "rotulo": "Família sintética T", "renda_mensal": 3000,
-        "saldo_cartao": 5000, "taxa_cartao_pct": 10.0,
-        "saldo_consignado": 0, "taxa_consignado_pct": 0,
-        "saldo_pessoal": 0, "taxa_pessoal_pct": 0}])
+    simulacoes = simular_cenarios(
+        [
+            {
+                "rotulo": "Família sintética T",
+                "renda_mensal": 3000,
+                "saldo_cartao": 5000,
+                "taxa_cartao_pct": 10.0,
+                "saldo_consignado": 0,
+                "taxa_consignado_pct": 0,
+                "saldo_pessoal": 0,
+                "taxa_pessoal_pct": 0,
+            }
+        ]
+    )
     resultado = cross_check(simulacoes)
     assert resultado["maior_pct_renda_em_juros"] > 16
 
 
 def test_relatorio_renderiza():
     from divida_que_pesa.report import render
+
     destino = render()
     texto = destino.read_text("utf-8")
     assert "Dívida que" in texto and "<script" not in texto

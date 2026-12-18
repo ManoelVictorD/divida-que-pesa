@@ -17,9 +17,18 @@ def test_index_csp_sem_frame_ancestors():
 
 def test_index_manchete_com_fonte_e_data():
     html = _ler("docs/index.html")
-    for trecho in ("81,8%", "82%", "11,01%", "8,20%", "Peic/CNC",
-                   "06/12/2026", "R$ 330,30/mês", "R$ 400,00/mês",
-                   "projeção, não fato", "lacuna"):
+    for trecho in (
+        "81,8%",
+        "82%",
+        "11,01%",
+        "8,20%",
+        "Peic/CNC",
+        "06/12/2026",
+        "R$ 330,30/mês",
+        "R$ 400,00/mês",
+        "projeção, não fato",
+        "lacuna",
+    ):
         assert trecho in html, trecho
 
 

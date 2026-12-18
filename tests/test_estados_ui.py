@@ -1,4 +1,5 @@
 """Estados da UI (A95): carregando, vazio e erro desenhados e testados."""
+
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]

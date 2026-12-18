@@ -1,4 +1,5 @@
 """Regressões das classes de auditoria (AUD-01..09) aplicáveis."""
+
 import re
 from pathlib import Path
 
@@ -15,8 +16,7 @@ def test_workflows_sha_timeout_permissoes():
         for uso in re.findall(r"^\s*-?\s*uses:\s*(\S+)", texto, flags=re.M):
             assert re.search(r"@[0-9a-f]{40}$", uso), (wf.name, uso)
         assert texto.count("timeout-minutes:") >= 1, wf.name
-        assert "persist-credentials: false" in texto or \
-            "uptime" in wf.name, wf.name
+        assert "persist-credentials: false" in texto or "uptime" in wf.name, wf.name
 
 
 def test_gitleaks_extend_e_trufflehog():
@@ -43,12 +43,17 @@ def test_canary_trava_honesta_sem_url_inventada():
 
 
 def test_sem_residuo_do_modelo():
-    proibidos = ("aluguel", "igp-m", "ivar", "ir-duas-rendas",
-                 "ir_duas_rendas", "holerite")
+    proibidos = ("aluguel", "igp-m", "ivar", "ir-duas-rendas", "ir_duas_rendas", "holerite")
     for caminho in RAIZ.rglob("*"):
-        if caminho.is_file() and caminho.name != "test_regressao_auditoria.py" and ".git" not in caminho.parts and "node_modules" not in caminho.parts and not any(parte.startswith(".venv") for parte in caminho.parts) and \
-                caminho.suffix in (".py", ".md", ".html", ".js", ".css",
-                                   ".csv", ".json", ".yml", ".toml"):
+        if (
+            caminho.is_file()
+            and caminho.name != "test_regressao_auditoria.py"
+            and ".git" not in caminho.parts
+            and "node_modules" not in caminho.parts
+            and not any(parte.startswith(".venv") for parte in caminho.parts)
+            and caminho.suffix
+            in (".py", ".md", ".html", ".js", ".css", ".csv", ".json", ".yml", ".toml")
+        ):
             texto = caminho.read_text("utf-8", errors="ignore").lower()
             for termo in proibidos:
                 assert termo not in texto, (caminho, termo)

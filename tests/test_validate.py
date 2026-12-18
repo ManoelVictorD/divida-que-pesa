@@ -1,31 +1,35 @@
 from datetime import date
-from pathlib import Path
 
 import pytest
 
 from divida_que_pesa.build import COLUNAS, RAW, carregar
-from divida_que_pesa.validate import (
-    ErroValidacao, ler_csv, validar_modalidades, validar_series)
+from divida_que_pesa.validate import ErroValidacao, ler_csv, validar_modalidades, validar_series
 
 FONTES = {
     "peic-cnc": {"tipo": "oficial", "url": "https://portaldocomercio.org.br/peic"},
-    "estudo-bcb-pnad": {"tipo": "referencia_geral",
-                        "url": "https://cnassociados.com.br/estudos-e-indicadores/"},
+    "estudo-bcb-pnad": {
+        "tipo": "referencia_geral",
+        "url": "https://cnassociados.com.br/estudos-e-indicadores/",
+    },
 }
-SERIE_OK = {"serie": "peic_endividadas", "rotulo": "x",
-            "referencia": "2026-11", "valor_pct": "81.8",
-            "natureza": "oficial", "fonte_id": "peic-cnc",
-            "data_fonte": "2026-12-15", "validade_ate": "2027-01-31",
-            "nota": "n"}
+SERIE_OK = {
+    "serie": "peic_endividadas",
+    "rotulo": "x",
+    "referencia": "2026-11",
+    "valor_pct": "81.8",
+    "natureza": "oficial",
+    "fonte_id": "peic-cnc",
+    "data_fonte": "2026-12-15",
+    "validade_ate": "2027-01-31",
+    "nota": "n",
+}
 
 
 def test_dataset_real_valido():
     dados = carregar()
     assert len(dados["series"]) == 4
-    assert sum(1 for s in dados["series"]
-               if s["natureza"] == "projecao") == 1
-    assert all(m["taxa_mensal_pct"] is None
-               for m in dados["modalidades"])
+    assert sum(1 for s in dados["series"] if s["natureza"] == "projecao") == 1
+    assert all(m["taxa_mensal_pct"] is None for m in dados["modalidades"])
     assert len(dados["a_verificar"]) >= 5
 
 
@@ -42,8 +46,7 @@ def test_serie_sem_validade_ou_vencida_marcada():
 
 
 def test_projecao_nunca_oficial():
-    saida = validar_series(
-        [{**SERIE_OK, "natureza": "projecao", "valor_pct": "82.0"}], FONTES)
+    saida = validar_series([{**SERIE_OK, "natureza": "projecao", "valor_pct": "82.0"}], FONTES)
     assert saida[0]["natureza"] == "projecao"
     with pytest.raises(ErroValidacao):
         validar_series([{**SERIE_OK, "natureza": "chute"}], FONTES)
@@ -88,24 +91,53 @@ def test_frescor_por_serie():
 
 def test_validacoes_extras():
     from divida_que_pesa.validate import (
-        validar_a_verificar, validar_cenarios, validar_fontes,
-        validar_parametros)
+        validar_a_verificar,
+        validar_cenarios,
+        validar_fontes,
+        validar_parametros,
+    )
+
     with pytest.raises(ErroValidacao):
         validar_fontes([])
     with pytest.raises(ErroValidacao):
-        validar_fontes([{"fonte_id": "x", "nome": "n", "tipo": "oficial",
-                         "url": "", "data_acesso": "2026-12-17", "nota": "n"}])
+        validar_fontes(
+            [
+                {
+                    "fonte_id": "x",
+                    "nome": "n",
+                    "tipo": "oficial",
+                    "url": "",
+                    "data_acesso": "2026-12-17",
+                    "nota": "n",
+                }
+            ]
+        )
     with pytest.raises(ErroValidacao):
-        validar_fontes([{"fonte_id": "fonte-ok", "nome": "n", "tipo": "oficial",
-                         "url": "http://inseguro", "data_acesso": "2026-12-17",
-                         "nota": "n"}])
+        validar_fontes(
+            [
+                {
+                    "fonte_id": "fonte-ok",
+                    "nome": "n",
+                    "tipo": "oficial",
+                    "url": "http://inseguro",
+                    "data_acesso": "2026-12-17",
+                    "nota": "n",
+                }
+            ]
+        )
     with pytest.raises(ErroValidacao):
         validar_parametros([{"chave": "a", "valor": "1", "nota": "n"}])
     with pytest.raises(ErroValidacao):
         validar_a_verificar([])
-    cenario = {"rotulo": "Família real", "renda_mensal": "3000",
-               "saldo_cartao": "0", "taxa_cartao_pct": "0",
-               "saldo_consignado": "0", "taxa_consignado_pct": "0",
-               "saldo_pessoal": "0", "taxa_pessoal_pct": "0"}
+    cenario = {
+        "rotulo": "Família real",
+        "renda_mensal": "3000",
+        "saldo_cartao": "0",
+        "taxa_cartao_pct": "0",
+        "saldo_consignado": "0",
+        "taxa_consignado_pct": "0",
+        "saldo_pessoal": "0",
+        "taxa_pessoal_pct": "0",
+    }
     with pytest.raises(ErroValidacao):
         validar_cenarios([cenario] * 4)

@@ -1,9 +1,17 @@
 import pytest
 
 from divida_que_pesa.finance import (
-    FATOS, economia_da_troca, exportar_texto, familias_endividadas,
-    formatar_brl, formatar_pct, juros_sobre_renda, peso_das_dividas,
-    projecao_amortizacao, taxa_efetiva_anual)
+    FATOS,
+    economia_da_troca,
+    exportar_texto,
+    familias_endividadas,
+    formatar_brl,
+    formatar_pct,
+    juros_sobre_renda,
+    peso_das_dividas,
+    projecao_amortizacao,
+    taxa_efetiva_anual,
+)
 
 
 def test_fatos_registrados():
@@ -31,12 +39,23 @@ def test_familias_endividadas():
 
 
 def test_peso_ranking_cartao_pesa_mais_que_consignado_maior():
-    r = peso_das_dividas(3000, [
-        {"modalidade": "consignado", "rotulo": "Consignado",
-         "saldo": 12000, "taxa_mensal_pct": 2.0},
-        {"modalidade": "cartao_rotativo", "rotulo": "Cartão",
-         "saldo": 5000, "taxa_mensal_pct": 10.0},
-    ])
+    r = peso_das_dividas(
+        3000,
+        [
+            {
+                "modalidade": "consignado",
+                "rotulo": "Consignado",
+                "saldo": 12000,
+                "taxa_mensal_pct": 2.0,
+            },
+            {
+                "modalidade": "cartao_rotativo",
+                "rotulo": "Cartão",
+                "saldo": 5000,
+                "taxa_mensal_pct": 10.0,
+            },
+        ],
+    )
     assert r["modalidade_que_mais_pesa"] == "cartao_rotativo"
     assert r["ranking"][0]["juros_mes"] == 500.0
     assert r["ranking"][1]["juros_mes"] == 240.0
@@ -46,9 +65,10 @@ def test_peso_ranking_cartao_pesa_mais_que_consignado_maior():
 
 
 def test_peso_sem_divida_estado_vazio():
-    r = peso_das_dividas(4000, [
-        {"modalidade": "consignado", "rotulo": "Consignado",
-         "saldo": 0, "taxa_mensal_pct": 0}])
+    r = peso_das_dividas(
+        4000,
+        [{"modalidade": "consignado", "rotulo": "Consignado", "saldo": 0, "taxa_mensal_pct": 0}],
+    )
     assert r["juros_mes_total"] == 0
     assert r["modalidade_que_mais_pesa"] is None
     assert r["ranking"][0]["pct_dos_juros"] == 0.0
@@ -85,29 +105,43 @@ def test_formatacao_pt_br():
 
 
 def test_exportar_texto_rotula_premissa_e_fonte():
-    r = peso_das_dividas(3000, [
-        {"modalidade": "cartao_rotativo", "rotulo": "Cartão",
-         "saldo": 5000, "taxa_mensal_pct": 10.0}])
+    r = peso_das_dividas(
+        3000,
+        [
+            {
+                "modalidade": "cartao_rotativo",
+                "rotulo": "Cartão",
+                "saldo": 5000,
+                "taxa_mensal_pct": 10.0,
+            }
+        ],
+    )
     texto = exportar_texto(r)
     assert "06/12/2026" in texto
     assert "premissa" in texto
     assert "R$ 500,00" in texto
 
 
-@pytest.mark.parametrize("chamada", [
-    lambda: juros_sobre_renda(True),
-    lambda: juros_sobre_renda(-1),
-    lambda: juros_sobre_renda(float("nan")),
-    lambda: peso_das_dividas(0, [{"modalidade": "x", "saldo": 1,
-                                  "taxa_mensal_pct": 1}]),
-    lambda: peso_das_dividas(3000, []),
-    lambda: peso_das_dividas(3000, [
-        {"modalidade": "a", "saldo": 1, "taxa_mensal_pct": 1},
-        {"modalidade": "a", "saldo": 1, "taxa_mensal_pct": 1}]),
-    lambda: economia_da_troca(100, 101, 1),
-    lambda: economia_da_troca(100, 1, 1, 0),
-    lambda: projecao_amortizacao(100, 1, -5),
-])
+@pytest.mark.parametrize(
+    "chamada",
+    [
+        lambda: juros_sobre_renda(True),
+        lambda: juros_sobre_renda(-1),
+        lambda: juros_sobre_renda(float("nan")),
+        lambda: peso_das_dividas(0, [{"modalidade": "x", "saldo": 1, "taxa_mensal_pct": 1}]),
+        lambda: peso_das_dividas(3000, []),
+        lambda: peso_das_dividas(
+            3000,
+            [
+                {"modalidade": "a", "saldo": 1, "taxa_mensal_pct": 1},
+                {"modalidade": "a", "saldo": 1, "taxa_mensal_pct": 1},
+            ],
+        ),
+        lambda: economia_da_troca(100, 101, 1),
+        lambda: economia_da_troca(100, 1, 1, 0),
+        lambda: projecao_amortizacao(100, 1, -5),
+    ],
+)
 def test_entradas_invalidas(chamada):
     with pytest.raises(ValueError):
         chamada()

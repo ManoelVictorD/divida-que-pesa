@@ -9,6 +9,7 @@ Travas centrais:
   fonte confirmada, taxa vazia e status "a_verificar" — proibido
   inventar taxa média de modalidade.
 """
+
 from __future__ import annotations
 
 import csv
@@ -41,8 +42,7 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
         raise ErroValidacao(f"{caminho.name}: contém NUL")
     leitor = csv.DictReader(decodificado.splitlines())
     if leitor.fieldnames != colunas:
-        raise ErroValidacao(
-            f"{caminho.name}: cabeçalho {leitor.fieldnames} != {colunas}")
+        raise ErroValidacao(f"{caminho.name}: cabeçalho {leitor.fieldnames} != {colunas}")
     linhas = []
     for i, linha in enumerate(leitor, start=2):
         if i > MAX_LINHAS:
@@ -54,8 +54,8 @@ def ler_csv(caminho: Path, colunas: list[str]) -> list[dict]:
                 raise ErroValidacao(f"{caminho.name}:{i}: campo inválido")
             aparado = valor.strip()
             if aparado[:1] in ("=", "+", "@") or (
-                    aparado[:1] == "-"
-                    and not re.fullmatch(r"-\d+(\.\d+)?", aparado)):
+                aparado[:1] == "-" and not re.fullmatch(r"-\d+(\.\d+)?", aparado)
+            ):
                 raise ErroValidacao(f"{caminho.name}:{i}: fórmula suspeita")
         linhas.append({k: v.strip() for k, v in linha.items()})
     return linhas
@@ -93,8 +93,7 @@ def validar_fontes(linhas: list[dict]) -> dict[str, dict]:
         if linha["tipo"] == "oficial" and not linha["url"].startswith("https://"):
             raise ErroValidacao(f"{fid}: fonte oficial exige URL primária https")
         _data(linha["data_acesso"], fid)
-        if linha["tipo"] not in {"oficial", "premissa_aprovada",
-                                 "referencia_geral"}:
+        if linha["tipo"] not in {"oficial", "premissa_aprovada", "referencia_geral"}:
             raise ErroValidacao(f"{fid}: tipo inválido {linha['tipo']!r}")
         if not linha["nome"] or not linha["nota"]:
             raise ErroValidacao(f"{fid}: nome/nota vazios")
@@ -104,8 +103,7 @@ def validar_fontes(linhas: list[dict]) -> dict[str, dict]:
     return fontes
 
 
-def validar_series(linhas: list[dict], fontes: dict,
-                   hoje: date | None = None) -> list[dict]:
+def validar_series(linhas: list[dict], fontes: dict, hoje: date | None = None) -> list[dict]:
     hoje = hoje or date.today()
     vistos = set()
     saida = []
@@ -125,12 +123,12 @@ def validar_series(linhas: list[dict], fontes: dict,
             raise ErroValidacao(f"{chave}: sem fonte registrada")
         fonte = fontes[linha["fonte_id"]]
         if linha["natureza"] == "oficial" and (
-                fonte.get("tipo") != "oficial"
-                or not str(fonte.get("url", "")).startswith("https://")):
-            raise ErroValidacao(
-                f"{chave}: série oficial exige fonte oficial com URL primária")
+            fonte.get("tipo") != "oficial" or not str(fonte.get("url", "")).startswith("https://")
+        ):
+            raise ErroValidacao(f"{chave}: série oficial exige fonte oficial com URL primária")
         if linha["natureza"] in {"projecao", "registrada"} and not str(
-                fonte.get("url", "")).startswith("https://"):
+            fonte.get("url", "")
+        ).startswith("https://"):
             raise ErroValidacao(f"{chave}: série sem URL de fonte registrada")
         data_fonte = _data(linha["data_fonte"], str(chave))
         validade = _data(linha["validade_ate"], str(chave))
@@ -142,8 +140,7 @@ def validar_series(linhas: list[dict], fontes: dict,
             raise ErroValidacao(f"{chave}: validade longa demais (>366 dias)")
         if not linha["rotulo"] or not linha["nota"]:
             raise ErroValidacao(f"{chave}: rótulo/nota vazios")
-        saida.append({**linha, "valor_pct": valor,
-                      "vencida": validade < hoje})
+        saida.append({**linha, "valor_pct": valor, "vencida": validade < hoje})
     if not saida:
         raise ErroValidacao("nenhuma série")
     return saida
@@ -164,15 +161,14 @@ def validar_modalidades(linhas: list[dict], fontes: dict) -> list[dict]:
             if linha["fonte_id"] not in fontes:
                 raise ErroValidacao(f"{modalidade}: oficial sem fonte")
             fonte = fontes[linha["fonte_id"]]
-            if fonte.get("tipo") != "oficial" or not str(
-                    fonte.get("url", "")).startswith("https://"):
-                raise ErroValidacao(
-                    f"{modalidade}: oficial exige fonte oficial com URL primária")
+            if fonte.get("tipo") != "oficial" or not str(fonte.get("url", "")).startswith(
+                "https://"
+            ):
+                raise ErroValidacao(f"{modalidade}: oficial exige fonte oficial com URL primária")
             _data(linha["data_fonte"], modalidade)
         elif linha["status"] == "a_verificar":
             if linha["taxa_mensal_pct"] or linha["fonte_id"] or linha["data_fonte"]:
-                raise ErroValidacao(
-                    f"{modalidade}: a_verificar não pode afirmar taxa/fonte")
+                raise ErroValidacao(f"{modalidade}: a_verificar não pode afirmar taxa/fonte")
             taxa = None
         else:
             raise ErroValidacao(f"{modalidade}: status inválido")
@@ -188,11 +184,9 @@ def validar_cenarios(linhas: list[dict]) -> list[dict]:
         if "sintética" not in linha["rotulo"]:
             raise ErroValidacao("cenário deve se declarar sintético")
         item = {"rotulo": linha["rotulo"]}
-        for campo in ("renda_mensal", "saldo_cartao", "saldo_consignado",
-                      "saldo_pessoal"):
+        for campo in ("renda_mensal", "saldo_cartao", "saldo_consignado", "saldo_pessoal"):
             item[campo] = _numero(linha[campo], campo, 0, 100_000_000)
-        for campo in ("taxa_cartao_pct", "taxa_consignado_pct",
-                      "taxa_pessoal_pct"):
+        for campo in ("taxa_cartao_pct", "taxa_consignado_pct", "taxa_pessoal_pct"):
             item[campo] = _numero(linha[campo], campo, 0, 100)
         if item["renda_mensal"] <= 0:
             raise ErroValidacao("cenário sem renda")

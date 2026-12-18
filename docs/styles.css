@@ -89,3 +89,8 @@ a{color:var(--vermelho-escuro)}
 .carregando-skeleton span:nth-child(3){width:54%}
 @keyframes carregando-pulso{from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.carregando-skeleton span{animation:none}}
+/* data-elevacao-a11y (ESP-16) */
+:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
+.skip-link:focus{left:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -3,6 +3,7 @@ fonte oficial com URL primária, FATOS com cross-check contra as séries
 (divergência reprova) e rótulo de fonte honesto (estudo de terceiros
 não sustenta série "oficial").
 """
+
 import copy
 from datetime import date
 
@@ -25,8 +26,7 @@ def test_regressao_5_1_fontes_com_url_primaria_e_rotulo_honesto():
     assert naturezas["peic_endividadas"] == "oficial"
     assert naturezas["juros_sobre_renda"] == "registrada"
     assert naturezas["inadimplencia_credito_livre"] == "registrada"
-    assert all(s["fonte_id"] and fontes[s["fonte_id"]]["url"]
-               for s in dados["series"])
+    assert all(s["fonte_id"] and fontes[s["fonte_id"]]["url"] for s in dados["series"])
 
 
 def test_regressao_5_1_fatos_cross_check_reprova_divergencia():
@@ -43,8 +43,18 @@ def test_regressao_5_1_fatos_cross_check_reprova_divergencia():
 
 def test_regressao_5_1_oficial_exige_fonte_oficial_com_url():
     with pytest.raises(ErroValidacao):
-        validar_fontes([{"fonte_id": "fonte-x", "nome": "n", "tipo": "oficial",
-                         "url": "", "data_acesso": "2026-12-17", "nota": "n"}])
+        validar_fontes(
+            [
+                {
+                    "fonte_id": "fonte-x",
+                    "nome": "n",
+                    "tipo": "oficial",
+                    "url": "",
+                    "data_acesso": "2026-12-17",
+                    "nota": "n",
+                }
+            ]
+        )
     dados = carregar()
     serie = dict(dados["series"][2], natureza="oficial", valor_pct="11.01")  # estudo de terceiros
     with pytest.raises(ErroValidacao, match="oficial"):
@@ -54,11 +64,12 @@ def test_regressao_5_1_oficial_exige_fonte_oficial_com_url():
 def test_regressao_5_1_referencia_e_validade_estritas():
     dados = carregar()
     base = dict(dados["series"][0], valor_pct="81.8")
-    for mudanca in ({"referencia": "2026-13"},
-                    {"data_fonte": "2027-06-01"},
-                    {"validade_ate": "2030-01-31"},
-                    {"valor_pct": "1e2"},
-                    {"valor_pct": "8_1.8"}):
+    for mudanca in (
+        {"referencia": "2026-13"},
+        {"data_fonte": "2027-06-01"},
+        {"validade_ate": "2030-01-31"},
+        {"valor_pct": "1e2"},
+        {"valor_pct": "8_1.8"},
+    ):
         with pytest.raises(ErroValidacao):
-            validar_series([{**base, **mudanca}], dados["fontes"],
-                           hoje=date(2026, 12, 17))
+            validar_series([{**base, **mudanca}], dados["fontes"], hoje=date(2026, 12, 17))

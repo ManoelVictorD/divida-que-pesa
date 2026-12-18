@@ -46,3 +46,9 @@ python_version = "3.12"
 strict = false
 warn_unused_ignores = true
 mypy_path = "src"
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E","F","I","UP","B"]
+ignore = ["E501"]  # formatador cuida do codigo; string longa nao quebra

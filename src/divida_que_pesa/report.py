@@ -3,6 +3,7 @@
 Identidade editorial: papel jornal creme, tinta preta e
 vermelho-editorial de manchete. CSP com hash do estilo inline.
 """
+
 from __future__ import annotations
 
 import base64
@@ -46,7 +47,8 @@ def render() -> Path:
         f"<td>{formatar_pct(s['pct_renda_em_juros'])}</td>"
         f"<td>{html.escape(s['modalidade_que_mais_pesa'] or '—')}</td>"
         "</tr>"
-        for s in m["simulacoes"])
+        for s in m["simulacoes"]
+    )
     series = "".join(
         "<tr>"
         f"<td>{html.escape(s['rotulo'])}</td>"
@@ -55,13 +57,14 @@ def render() -> Path:
         f"<td>{html.escape(s['natureza'])}</td>"
         f"<td>{html.escape(s['fonte_id'])} · {html.escape(s['data_fonte'])}</td>"
         "</tr>"
-        for s in m["series"])
+        for s in m["series"]
+    )
     lacunas = "".join(
         f"<li><strong>{html.escape(a['item'])}</strong> — "
         f"{html.escape(a['descricao'])}. {html.escape(a['impacto'])}.</li>"
-        for a in m["a_verificar"])
-    hash_estilo = base64.b64encode(
-        hashlib.sha256(ESTILO.encode("utf-8")).digest()).decode("ascii")
+        for a in m["a_verificar"]
+    )
+    hash_estilo = base64.b64encode(hashlib.sha256(ESTILO.encode("utf-8")).digest()).decode("ascii")
     doc = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -75,22 +78,22 @@ def render() -> Path:
 <header>
 <p class="chapeu">Matéria de dados · endividamento das famílias</p>
 <h1>Dívida que <span>Pesa</span></h1>
-<p>{formatar_pct(m['fatos']['peic_endividadas_nov2026_pct'], 1)} das famílias endividadas em novembro/2026 (Peic/CNC, fonte oficial), juros
-em {formatar_pct(m['fatos']['juros_sobre_renda_pct'])} da renda — recorde desde 2005 — e inadimplência do crédito
-livre em {formatar_pct(m['fatos']['inadimplencia_credito_livre_out2026_pct'])} em outubro/2026, recorde desde 2011 (estudo de terceiros com séries
-do BCB e da PNAD, 06/12/2026 — natureza registrada). Foto de {html.escape(m['gerado_em'])}.</p>
+<p>{formatar_pct(m["fatos"]["peic_endividadas_nov2026_pct"], 1)} das famílias endividadas em novembro/2026 (Peic/CNC, fonte oficial), juros
+em {formatar_pct(m["fatos"]["juros_sobre_renda_pct"])} da renda — recorde desde 2005 — e inadimplência do crédito
+livre em {formatar_pct(m["fatos"]["inadimplencia_credito_livre_out2026_pct"])} em outubro/2026, recorde desde 2011 (estudo de terceiros com séries
+do BCB e da PNAD, 06/12/2026 — natureza registrada). Foto de {html.escape(m["gerado_em"])}.</p>
 </header>
 <main>
 <section class="kpis">
-<div class="kpi"><b>{formatar_pct(m['fatos']['peic_endividadas_nov2026_pct'], 1)}</b>famílias endividadas em nov/2026 (Peic/CNC);
-projeção de {formatar_pct(m['fatos']['peic_projecao_dez2026_pct'], 0)} para dez/2026</div>
-<div class="kpi"><b>{formatar_brl(ex['juros_mes'])}</b>de juros por mês numa
-renda de {formatar_brl(ex['renda_mensal'])} a {formatar_pct(m['fatos']['juros_sobre_renda_pct'])} da renda</div>
-<div class="kpi"><b>{formatar_brl(troca['economia_mes'])}</b>economia por mês
-no exemplo de troca de {formatar_brl(troca['saldo'])} de
-{formatar_pct(troca['taxa_atual_pct'])}/mês para
-{formatar_pct(troca['taxa_nova_pct'])}/mês (premissas ilustrativas)</div>
-<div class="kpi"><b>{m['agregados']['modalidades_a_verificar']}</b>modalidades
+<div class="kpi"><b>{formatar_pct(m["fatos"]["peic_endividadas_nov2026_pct"], 1)}</b>famílias endividadas em nov/2026 (Peic/CNC);
+projeção de {formatar_pct(m["fatos"]["peic_projecao_dez2026_pct"], 0)} para dez/2026</div>
+<div class="kpi"><b>{formatar_brl(ex["juros_mes"])}</b>de juros por mês numa
+renda de {formatar_brl(ex["renda_mensal"])} a {formatar_pct(m["fatos"]["juros_sobre_renda_pct"])} da renda</div>
+<div class="kpi"><b>{formatar_brl(troca["economia_mes"])}</b>economia por mês
+no exemplo de troca de {formatar_brl(troca["saldo"])} de
+{formatar_pct(troca["taxa_atual_pct"])}/mês para
+{formatar_pct(troca["taxa_nova_pct"])}/mês (premissas ilustrativas)</div>
+<div class="kpi"><b>{m["agregados"]["modalidades_a_verificar"]}</b>modalidades
 sem taxa oficial afirmada: lacuna declarada, nunca número inventado</div>
 </section>
 <h2>Séries registradas, com fonte e data</h2>
@@ -107,8 +110,8 @@ por modalidade. O ranking mostra juros por mês e fatia da renda.</p>
 <ul>{lacunas}</ul>
 <p>Projeção não é fato realizado e taxa por modalidade sem fonte e
 data não entra como fato neste dataset.</p></div>
-<p>Dataset v{html.escape(m['versao'])} · gerado em
-{html.escape(m['gerado_em'])} · reproduzível com
+<p>Dataset v{html.escape(m["versao"])} · gerado em
+{html.escape(m["gerado_em"])} · reproduzível com
 <code>python scripts/build_dataset.py</code>.</p>
 </main>
 </body>

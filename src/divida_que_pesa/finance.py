@@ -12,6 +12,7 @@ Taxa por modalidade (cartão, consignado, pessoal...) NÃO entra como
 fato neste dataset: sem fonte confirmada na curadoria, a modalidade
 nasce "a verificar" e a taxa é premissa editável de quem simula.
 """
+
 from __future__ import annotations
 
 import math
@@ -31,8 +32,7 @@ FATOS_SERIES = {
     "peic_endividadas_nov2026_pct": ("peic_endividadas", "2026-11"),
     "peic_projecao_dez2026_pct": ("peic_projecao", "2026-12"),
     "juros_sobre_renda_pct": ("juros_sobre_renda", "2026-09"),
-    "inadimplencia_credito_livre_out2026_pct": (
-        "inadimplencia_credito_livre", "2026-10"),
+    "inadimplencia_credito_livre_out2026_pct": ("inadimplencia_credito_livre", "2026-10"),
 }
 
 
@@ -45,11 +45,11 @@ def conferir_fatos(series, fatos=None) -> dict:
         if chave not in por_chave:
             divergencias.append(f"{fato}: série {chave} ausente")
         elif abs(float(fatos[fato]) - float(por_chave[chave])) > 1e-9:
-            divergencias.append(
-                f"{fato}={fatos[fato]} diverge da série {chave}={por_chave[chave]}")
+            divergencias.append(f"{fato}={fatos[fato]} diverge da série {chave}={por_chave[chave]}")
     if divergencias:
         raise ValueError("FATOS x séries divergem: " + "; ".join(divergencias))
     return {"fatos_conferidos": len(FATOS_SERIES), "divergencias": 0}
+
 
 MODALIDADES = (
     "cartao_rotativo",
@@ -64,8 +64,7 @@ MAX_VALOR = 100_000_000.0
 MAX_TAXA_MENSAL_PCT = 100.0
 
 
-def _numero(valor, nome: str, minimo: float = 0.0,
-            maximo: float = MAX_VALOR) -> float:
+def _numero(valor, nome: str, minimo: float = 0.0, maximo: float = MAX_VALOR) -> float:
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
         raise ValueError(f"{nome} deve ser número")
     numero = float(valor)
@@ -100,8 +99,7 @@ def juros_sobre_renda(renda_mensal, pct: float = FATOS["juros_sobre_renda_pct"])
     }
 
 
-def familias_endividadas(total_familias,
-                         pct: float = FATOS["peic_endividadas_nov2026_pct"]):
+def familias_endividadas(total_familias, pct: float = FATOS["peic_endividadas_nov2026_pct"]):
     total = _numero(total_familias, "total_familias")
     percentual = _numero(pct, "pct", 0, 100)
     return {
@@ -138,27 +136,28 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
             raise ValueError(f"modalidade inválida ou duplicada: {modalidade!r}")
         vistos.add(modalidade)
         saldo = _numero(divida.get("saldo", 0), "saldo")
-        taxa = _numero(divida.get("taxa_mensal_pct", 0),
-                       "taxa_mensal_pct", 0, MAX_TAXA_MENSAL_PCT)
+        taxa = _numero(divida.get("taxa_mensal_pct", 0), "taxa_mensal_pct", 0, MAX_TAXA_MENSAL_PCT)
         juros_mes = round(saldo * taxa / 100, 2)
-        linhas.append({
-            "modalidade": modalidade,
-            "rotulo": rotulo or modalidade,
-            "saldo": saldo,
-            "taxa_mensal_pct": taxa,
-            "taxa_efetiva_anual_pct": taxa_efetiva_anual(taxa),
-            "juros_mes": juros_mes,
-            "juros_12_meses": round(juros_mes * 12, 2),
-            "pct_da_renda": round(juros_mes / renda * 100, 4),
-            "juros_por_1000_renda": round(juros_mes / renda * 1000, 2),
-        })
+        linhas.append(
+            {
+                "modalidade": modalidade,
+                "rotulo": rotulo or modalidade,
+                "saldo": saldo,
+                "taxa_mensal_pct": taxa,
+                "taxa_efetiva_anual_pct": taxa_efetiva_anual(taxa),
+                "juros_mes": juros_mes,
+                "juros_12_meses": round(juros_mes * 12, 2),
+                "pct_da_renda": round(juros_mes / renda * 100, 4),
+                "juros_por_1000_renda": round(juros_mes / renda * 1000, 2),
+            }
+        )
     if not linhas:
         raise ValueError("informe ao menos uma dívida")
     total_juros = round(sum(float(l["juros_mes"]) for l in linhas), 2)
     for linha in linhas:
         linha["pct_dos_juros"] = (
-            round(float(linha["juros_mes"]) / total_juros * 100, 4)
-            if total_juros > 0 else 0.0)
+            round(float(linha["juros_mes"]) / total_juros * 100, 4) if total_juros > 0 else 0.0
+        )
     ranking = sorted(linhas, key=lambda l: (-float(l["juros_mes"]), str(l["modalidade"])))
     return {
         "renda_mensal": renda,
@@ -168,10 +167,10 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
         "pct_renda_em_juros": round(total_juros / renda * 100, 4),
         "referencia_juros_renda_pct": FATOS["juros_sobre_renda_pct"],
         "diferenca_para_referencia_pp": round(
-            total_juros / renda * 100 - FATOS["juros_sobre_renda_pct"], 4),
+            total_juros / renda * 100 - FATOS["juros_sobre_renda_pct"], 4
+        ),
         "ranking": ranking,
-        "modalidade_que_mais_pesa": ranking[0]["modalidade"]
-        if total_juros > 0 else None,
+        "modalidade_que_mais_pesa": ranking[0]["modalidade"] if total_juros > 0 else None,
     }
 
 
@@ -204,22 +203,29 @@ def economia_da_troca(saldo, taxa_atual_pct, taxa_nova_pct, meses=12) -> dict:
     }
 
 
-def projecao_amortizacao(saldo, taxa_mensal_pct, pagamento_mensal,
-                         max_meses: int = 600) -> dict:
+def projecao_amortizacao(saldo, taxa_mensal_pct, pagamento_mensal, max_meses: int = 600) -> dict:
     """Meses até quitar pagando um valor fixo (juros sobre o saldo)."""
     valor = _numero(saldo, "saldo")
     taxa = _numero(taxa_mensal_pct, "taxa_mensal_pct", 0, MAX_TAXA_MENSAL_PCT)
     pagamento = _numero(pagamento_mensal, "pagamento_mensal")
     teto = _numero(max_meses, "max_meses", 1, 1200)
     if valor == 0:
-        return {"quita": True, "meses": 0, "juros_pagos": 0.0,
-                "total_pago": 0.0, "motivo": "sem saldo"}
+        return {
+            "quita": True,
+            "meses": 0,
+            "juros_pagos": 0.0,
+            "total_pago": 0.0,
+            "motivo": "sem saldo",
+        }
     juros_primeiro_mes = valor * taxa / 100
     if pagamento <= juros_primeiro_mes:
-        return {"quita": False, "meses": None, "juros_pagos": None,
-                "total_pago": None,
-                "motivo": "pagamento não cobre os juros do mês: "
-                          "a dívida não cai"}
+        return {
+            "quita": False,
+            "meses": None,
+            "juros_pagos": None,
+            "total_pago": None,
+            "motivo": "pagamento não cobre os juros do mês: a dívida não cai",
+        }
     saldo_atual, juros_pagos, meses = valor, 0.0, 0
     while saldo_atual > 0.005 and meses < int(teto):
         juros = saldo_atual * taxa / 100
@@ -227,13 +233,20 @@ def projecao_amortizacao(saldo, taxa_mensal_pct, pagamento_mensal,
         saldo_atual = saldo_atual + juros - pagamento
         meses += 1
     if saldo_atual > 0.005:
-        return {"quita": False, "meses": None,
-                "juros_pagos": round(juros_pagos, 2), "total_pago": None,
-                "motivo": f"não quita em {int(teto)} meses"}
-    return {"quita": True, "meses": meses,
+        return {
+            "quita": False,
+            "meses": None,
             "juros_pagos": round(juros_pagos, 2),
-            "total_pago": round(valor + juros_pagos, 2),
-            "motivo": "quita com pagamento fixo"}
+            "total_pago": None,
+            "motivo": f"não quita em {int(teto)} meses",
+        }
+    return {
+        "quita": True,
+        "meses": meses,
+        "juros_pagos": round(juros_pagos, 2),
+        "total_pago": round(valor + juros_pagos, 2),
+        "motivo": "quita com pagamento fixo",
+    }
 
 
 def exportar_texto(resultado: dict) -> str:
@@ -252,8 +265,10 @@ def exportar_texto(resultado: dict) -> str:
             f"taxa {formatar_pct(linha['taxa_mensal_pct'])}/mês "
             f"(premissa de quem simula), juros "
             f"{formatar_brl(linha['juros_mes'])}/mês = "
-            f"{formatar_pct(linha['pct_da_renda'])} da renda")
+            f"{formatar_pct(linha['pct_da_renda'])} da renda"
+        )
     linhas.append(
         "Taxas por modalidade são premissas editáveis: nenhuma taxa "
-        "oficial por modalidade é afirmada sem fonte e data.")
+        "oficial por modalidade é afirmada sem fonte e data."
+    )
     return "\n".join(linhas) + "\n"

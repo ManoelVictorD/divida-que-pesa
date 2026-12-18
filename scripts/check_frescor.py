@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Frescor: manifest >90 dias ou série vencida falha agendado."""
+
 import csv
 import json
 import sys
