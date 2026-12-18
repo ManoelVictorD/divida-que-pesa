@@ -153,15 +153,15 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
         )
     if not linhas:
         raise ValueError("informe ao menos uma dívida")
-    total_juros = round(sum(float(l["juros_mes"]) for l in linhas), 2)
+    total_juros = round(sum(float(linha["juros_mes"]) for linha in linhas), 2)
     for linha in linhas:
         linha["pct_dos_juros"] = (
             round(float(linha["juros_mes"]) / total_juros * 100, 4) if total_juros > 0 else 0.0
         )
-    ranking = sorted(linhas, key=lambda l: (-float(l["juros_mes"]), str(l["modalidade"])))
+    ranking = sorted(linhas, key=lambda linha: (-float(linha["juros_mes"]), str(linha["modalidade"])))
     return {
         "renda_mensal": renda,
-        "saldo_total": round(sum(float(l["saldo"]) for l in linhas), 2),
+        "saldo_total": round(sum(float(linha["saldo"]) for linha in linhas), 2),
         "juros_mes_total": total_juros,
         "juros_12_meses_total": round(total_juros * 12, 2),
         "pct_renda_em_juros": round(total_juros / renda * 100, 4),
