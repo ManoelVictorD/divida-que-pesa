@@ -17,4 +17,3 @@ report_json.json
 .DS_Store
 tools-axe/node_modules/
 .coverage
-.ruff_cache/

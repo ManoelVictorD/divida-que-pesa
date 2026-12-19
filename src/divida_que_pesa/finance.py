@@ -158,7 +158,9 @@ def peso_das_dividas(renda_mensal, dividas) -> dict:
         linha["pct_dos_juros"] = (
             round(float(linha["juros_mes"]) / total_juros * 100, 4) if total_juros > 0 else 0.0
         )
-    ranking = sorted(linhas, key=lambda linha: (-float(linha["juros_mes"]), str(linha["modalidade"])))
+    ranking = sorted(
+        linhas, key=lambda linha: (-float(linha["juros_mes"]), str(linha["modalidade"]))
+    )
     return {
         "renda_mensal": renda,
         "saldo_total": round(sum(float(linha["saldo"]) for linha in linhas), 2),
