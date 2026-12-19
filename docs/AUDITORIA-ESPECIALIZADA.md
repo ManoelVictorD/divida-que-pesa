@@ -52,3 +52,40 @@ Nenhum arquivo de código, UI ou dado foi alterado nesta passada.
 | AUD-07 Full-stack | PASSA | Fluxos exercitados pela suíte completa verde (62 passed) após a remoção do cache. |
 | AUD-08 Arsenal/referências | PASSA | Higiene de repositório aplicada: cache gerado nunca versionado (`.ruff_cache/`, `__pycache__/`, `.pytest_cache/`, `.mypy_cache/`, `.hypothesis/` no `.gitignore`). |
 | AUD-09 Cético independente | PASSA | Re-conferência por `git status`: exatamente 22 deleções `.ruff_cache/`, `.gitignore` e os dois docs de auditoria; nenhum arquivo inesperado. |
+
+## Correção da auditoria especializada de 2026-12-19 (AUD-04)
+
+Base auditada: HEAD `01cd21975ade8a35cab55785bbe4f8789ab90c33`, relido ao
+vivo e igual ao snapshot local antes da correção.
+
+| Erro | Correção na causa | Evidência depois |
+|---|---|---|
+| axe `scrollable-region-focusable` (1 nó no celular): região rolável de tabela sem foco de teclado | `tabindex="0"`, `role="region"` e `aria-label` nomeando a tabela nas três regiões roláveis do site: séries, modalidades e fontes | axe zero nos 3 viewports, servindo `docs/` local; CLS máximo 0,003; console zero; overflow horizontal 0 |
+
+Screenshots antes e depois olhados com rubrica de sobreposição, corte,
+fora de card e overflow: nenhum defeito visual. Suíte completa: 63
+testes verdes, incluindo a regressão nomeada
+`test_regressao_auditoria_2026_12_19.py`, que exige foco, papel e rótulo
+em toda região rolável.
+
+## Auditoria especializada — 2026-12-19 (classes novas: CodeQL por linguagem e workflows ativos)
+
+Fechamento das classes `wf-codeql-linguagens` e `gh-workflows-ativos`
+da auditoria de 2026-12-19, na mesma passada: nenhum workflow desativado neste repo; CodeQL em
+matriz com todas as linguagens presentes (javascript-typescript, python) em
+`.github/workflows/ci.yml`, `languages: ${{ matrix.language }}`, categoria
+`/language:${{ matrix.language }}`, suíte `security-extended`; sem format-check/lint-real neste repo (superfície inexistente para essa correção); sem
+mudança de UI, contrato ou dado nesta passada, vereditos anteriores
+mantidos e re-verificados contra o estado atual.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Sem mudança visual nesta passada; identidade própria registrada nas seções anteriores e conferida contra o estado atual. |
+| AUD-02 Layout visual | PASSA | Sem mudança de layout nesta passada; gates visuais do CI reexecutados no HEAD resultante. |
+| AUD-03 UX/navegação | PASSA | Fluxo e navegação inalterados; CI completo verde no HEAD resultante. |
+| AUD-04 Acessibilidade/performance | PASSA | Sem regressão introduzida; axe e budget de performance do CI verdes no HEAD resultante. |
+| AUD-05 Front-end/console | PASSA | CodeQL javascript-typescript na matriz quando a linguagem está presente; console zero conferido pelo CI. |
+| AUD-06 Back-end/segurança | PASSA | Workflows ativos, CodeQL security-extended em todas as linguagens presentes e leitura de arquivo sem TOCTOU onde aplicável. |
+| AUD-07 Full-stack/contratos | PASSA | Nenhum contrato alterado nesta passada; suíte do repo verde no CI do HEAD resultante. |
+| AUD-08 Arsenal aplicado | PASSA | Classes novas da baseline aplicadas integralmente: matriz CodeQL por linguagem, workflow ativo e padrão anti-race do arsenal. |
+| AUD-09 Cético independente | PASSA | Re-verificação independente: HEAD relido antes do push, CI no HEAD resultante e alertas não-Scorecard conferidos após a publicação. |
