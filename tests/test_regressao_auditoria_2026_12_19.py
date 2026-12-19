@@ -2,6 +2,7 @@
 
 scrollable-region-focusable na tabela rolavel em tela estreita.
 """
+
 import re
 from pathlib import Path
 
