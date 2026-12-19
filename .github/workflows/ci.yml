@@ -170,6 +170,10 @@ jobs:
     name: CodeQL (security-extended)
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python]
     permissions:
       actions: read
       contents: read
@@ -182,12 +186,14 @@ jobs:
       - name: Inicializar CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          languages: python
+          languages: ${{ matrix.language }}
           queries: security-extended
       - name: Autobuild
         uses: github/codeql-action/autobuild@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
       - name: Analisar
         uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:${{ matrix.language }}"
 
   dependency-review:
     name: dependency review (PRs)
