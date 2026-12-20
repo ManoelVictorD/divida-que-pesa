@@ -2,6 +2,7 @@
 
 ## Fechamento da quíntupla — 2026-12-17
 
+- Documentação (20/12/2026): captura real da matéria de dados no README, gerada localmente do código do repositório; a política de segurança da página passou a permitir a folha de estilos de acessibilidade da própria origem, que estava bloqueada e deixava o link de pular visível.
 - mypy real no CI com tipos corrigidos, actions alinhadas ao lote (checkout v7, setup-python v6, CodeQL v4, gitleaks v3) com actions.lock atualizado.
 - `docs/ESPECIALISTAS.md` ESP-01–21 e `docs/ARSENAL-2026-12-17.md`.
 

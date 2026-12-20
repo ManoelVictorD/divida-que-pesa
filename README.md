@@ -1,5 +1,10 @@
 # Dívida que Pesa
 
+![Captura da matéria de dados do Dívida que Pesa: manchete com 81,8% das famílias endividadas, cartões de indicadores e tabela de séries com fonte e data.](docs/captura-interface.png)
+
+Captura real da interface, gerada localmente em 20/12/2026 a partir do código deste repositório.
+
+
 **81,8% das famílias estavam endividadas em novembro/2026
 (Peic/CNC), com projeção de recorde de 82% em dezembro. Os juros
 consomem 11,01% da renda das famílias — recorde desde 2005 — e a
