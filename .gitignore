@@ -22,3 +22,10 @@ tools-axe/node_modules/
 .mypy_cache/
 .ruff_cache/
 .hypothesis/
+
+# Caches de ferramenta em qualquer nivel (nunca versionar, fechamento 23/12/2026)
+**/.ruff_cache/
+**/.mypy_cache/
+**/.pytest_cache/
+**/__pycache__/
+**/.hypothesis/
