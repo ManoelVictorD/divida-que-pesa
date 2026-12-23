@@ -2,3 +2,37 @@
 .skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
 .skip-link:focus{left:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Cores forcadas (ESP-16, 2026-12-23): o veredito e as barras da divida se distinguem por borda e rotulo, nao so pela tinta.
+   A paleta autoral sai e entram cores do sistema; estado e foco
+   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
+   nunca e desligado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  mark { background: Highlight; color: HighlightText; }
+  .veredito { background: Canvas; color: CanvasText;
+    border: 2px solid CanvasText; box-shadow: none; }
+  .erro { border: 2px solid Highlight; text-decoration: underline; }
+  .barra-trilho { background: Canvas; border: 1px solid CanvasText; }
+  .barra { background: Highlight; }
+  .barra.tinta { background: CanvasText; }
+  .barra-nota, .barra-rotulo { color: CanvasText; }
+  .carregando { border: 1px dashed CanvasText; }
+  .carregando-skeleton span { background: GrayText;
+    border: 1px solid CanvasText; }
+  table, th, td { border-color: CanvasText; }
+}
