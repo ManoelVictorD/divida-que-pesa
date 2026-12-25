@@ -45,7 +45,7 @@ def render() -> Path:
         f"<td>{formatar_brl(s['saldo_total'])}</td>"
         f"<td><strong>{formatar_brl(s['juros_mes_total'])}</strong></td>"
         f"<td>{formatar_pct(s['pct_renda_em_juros'])}</td>"
-        f"<td>{html.escape(s['modalidade_que_mais_pesa'] or '—')}</td>"
+        f"<td>{html.escape(s['modalidade_que_mais_pesa'] or '-')}</td>"
         "</tr>"
         for s in m["simulacoes"]
     )
@@ -60,7 +60,7 @@ def render() -> Path:
         for s in m["series"]
     )
     lacunas = "".join(
-        f"<li><strong>{html.escape(a['item'])}</strong> — "
+        f"<li><strong>{html.escape(a['item'])}</strong>: "
         f"{html.escape(a['descricao'])}. {html.escape(a['impacto'])}.</li>"
         for a in m["a_verificar"]
     )
@@ -71,7 +71,7 @@ def render() -> Path:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-{hash_estilo}'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<title>Dívida que Pesa — relatório</title>
+<title>Dívida que Pesa: relatório</title>
 <style>{ESTILO}</style>
 </head>
 <body>
@@ -79,9 +79,9 @@ def render() -> Path:
 <p class="chapeu">Matéria de dados · endividamento das famílias</p>
 <h1>Dívida que <span>Pesa</span></h1>
 <p>{formatar_pct(m["fatos"]["peic_endividadas_nov2026_pct"], 1)} das famílias endividadas em novembro/2026 (Peic/CNC, fonte oficial), juros
-em {formatar_pct(m["fatos"]["juros_sobre_renda_pct"])} da renda — recorde desde 2005 — e inadimplência do crédito
+em {formatar_pct(m["fatos"]["juros_sobre_renda_pct"])} da renda, recorde desde 2005, e inadimplência do crédito
 livre em {formatar_pct(m["fatos"]["inadimplencia_credito_livre_out2026_pct"])} em outubro/2026, recorde desde 2011 (estudo de terceiros com séries
-do BCB e da PNAD, 06/12/2026 — natureza registrada). Foto de {html.escape(m["gerado_em"])}.</p>
+do BCB e da PNAD, 06/12/2026, natureza registrada). Foto de {html.escape(m["gerado_em"])}.</p>
 </header>
 <main>
 <section class="kpis">
@@ -106,7 +106,7 @@ por modalidade. O ranking mostra juros por mês e fatia da renda.</p>
 <table><thead><tr><th>Cenário</th><th>Renda</th><th>Saldo total</th>
 <th>Juros/mês</th><th>% da renda</th><th>Modalidade que mais pesa</th>
 </tr></thead><tbody>{linhas}</tbody></table>
-<div class="aviso"><h3>Leitura honesta — lacunas</h3>
+<div class="aviso"><h3>Leitura honesta: lacunas</h3>
 <ul>{lacunas}</ul>
 <p>Projeção não é fato realizado e taxa por modalidade sem fonte e
 data não entra como fato neste dataset.</p></div>

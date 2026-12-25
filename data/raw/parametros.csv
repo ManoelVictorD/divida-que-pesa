@@ -1,6 +1,6 @@
 chave,valor,nota
 renda_exemplo,3000,Renda mensal do exemplo da manchete (premissa ilustrativa)
 saldo_troca_exemplo,5000,Saldo do exemplo de troca de dívida cara por barata (premissa ilustrativa)
-taxa_cara_exemplo_pct,10.0,Taxa mensal hipotética da dívida cara no exemplo — não é taxa oficial de modalidade
-taxa_barata_exemplo_pct,2.0,Taxa mensal hipotética da dívida barata no exemplo — não é taxa oficial de modalidade
+taxa_cara_exemplo_pct,10.0,"Taxa mensal hipotética da dívida cara no exemplo,  não é taxa oficial de modalidade"
+taxa_barata_exemplo_pct,2.0,"Taxa mensal hipotética da dívida barata no exemplo,  não é taxa oficial de modalidade"
 meses_troca_exemplo,12,Horizonte do exemplo de troca em meses

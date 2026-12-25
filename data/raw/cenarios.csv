@@ -1,9 +1,9 @@
 rotulo,renda_mensal,saldo_cartao,taxa_cartao_pct,saldo_consignado,taxa_consignado_pct,saldo_pessoal,taxa_pessoal_pct
-Família sintética A — renda de R$ 2.000,2000,3000,10.0,0,0,0,0
-Família sintética B — renda de R$ 3.000,3000,5000,10.0,12000,2.0,0,0
-Família sintética C — renda de R$ 3.000 só consignado,3000,0,0,12000,2.0,0,0
-Família sintética D — renda de R$ 5.000,5000,8000,9.0,20000,1.8,6000,4.0
-Família sintética E — renda de R$ 1.500,1500,2000,11.0,0,0,1500,5.0
-Família sintética F — renda de R$ 8.000,8000,10000,8.0,30000,1.6,0,0
-Família sintética G — sem dívida,4000,0,0,0,0,0,0
-Família sintética H — renda de R$ 2.500,2500,4000,10.0,8000,2.2,3000,4.5
+"Família sintética A,  renda de R$ 2.000",2000,3000,10.0,0,0,0,0
+"Família sintética B,  renda de R$ 3.000",3000,5000,10.0,12000,2.0,0,0
+"Família sintética C,  renda de R$ 3.000 só consignado",3000,0,0,12000,2.0,0,0
+"Família sintética D,  renda de R$ 5.000",5000,8000,9.0,20000,1.8,6000,4.0
+"Família sintética E,  renda de R$ 1.500",1500,2000,11.0,0,0,1500,5.0
+"Família sintética F,  renda de R$ 8.000",8000,10000,8.0,30000,1.6,0,0
+"Família sintética G,  sem dívida",4000,0,0,0,0,0,0
+"Família sintética H,  renda de R$ 2.500",2500,4000,10.0,8000,2.2,3000,4.5
