@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Endividamento das famílias em 2026 com fonte e data: 81,8% endividadas em novembro/2026 (Peic/CNC), juros em 11,01% da renda e inadimplência do crédito livre em 8,20%. Descubra qual dívida pesa mais por real de renda.">
-<title>Dívida que Pesa — qual dívida come a sua renda</title>
+<title>Dívida que Pesa: qual dívida come a sua renda</title>
 <link rel="stylesheet" href="styles.css">
 <meta property="og:title" content="Dívida que Pesa">
 <meta property="og:description" content="Dívida que Pesa">
@@ -21,8 +21,8 @@
   <p class="lide">Em novembro/2026, <strong>81,8% das famílias estavam
   endividadas</strong> (Peic/CNC), com projeção de recorde de
   <strong>82% em dezembro</strong>. Os juros consomem
-  <strong>11,01% da renda das famílias</strong> — recorde da série
-  desde 2005 — e a inadimplência do crédito livre chegou a
+  <strong>11,01% da renda das famílias</strong>, recorde da série
+  desde 2005, e a inadimplência do crédito livre chegou a
   <strong>8,20% em outubro/2026</strong>, recorde desde 2011 (estudo
   com séries do BCB e da PNAD, 06/12/2026). A manchete não diz qual
   dívida pesa mais. Esta página mostra, por real de renda.</p>
@@ -41,12 +41,11 @@
   <h2>1 · A manchete em números</h2>
   <div class="numeros">
     <article class="numero"><b>81,8%</b><p>famílias endividadas em
-    novembro/2026 (Peic/CNC) — 818 em cada 1.000 famílias. Projeção
+    novembro/2026 (Peic/CNC), 818 em cada 1.000 famílias. Projeção
     para dezembro/2026: 82%, ainda projeção, não fato.</p></article>
     <article class="numero"><b>11,01%</b><p>da renda das famílias vai
-    para juros, recorde desde 2005 (estudo de terceiros com séries BCB/PNAD, 06/12/2026 — registrada).
-    Numa renda de R$ 3.000, são <strong>R$ 330,30/mês</strong> —
-    R$ 3.963,60 em 12 meses.</p></article>
+    para juros, recorde desde 2005 (estudo de terceiros com séries BCB/PNAD, 06/12/2026, registrada).
+    Numa renda de R$ 3.000, são <strong>R$ 330,30/mês</strong>, R$ 3.963,60 em 12 meses.</p></article>
     <article class="numero"><b>8,20%</b><p>inadimplência do crédito
     livre em outubro/2026, recorde desde 2011 (mesmo estudo). É o
     sinal de que o peso já virou atraso.</p></article>
@@ -57,7 +56,7 @@
   </div>
   <p class="nota">Cada número carrega fonte e data na tabela de séries
   abaixo. Série sem fonte confirmada não entra como fato: taxa por
-  modalidade, por exemplo, está declarada como lacuna — no simulador,
+  modalidade, por exemplo, está declarada como lacuna, no simulador,
   a taxa é a do seu contrato, nunca um número inventado.</p>
 </section>
 
@@ -65,7 +64,7 @@
   <h2>2 · Qual dívida pesa mais na sua renda</h2>
   <p>Informe a renda e, para cada dívida, o saldo e a taxa mensal do
   seu contrato. O ranking ordena pelos juros por mês e mostra a fatia
-  da renda — é aí que a troca da dívida cara pela barata aparece.</p>
+  da renda, é aí que a troca da dívida cara pela barata aparece.</p>
   <label class="campo">Renda mensal da família (R$)
     <input id="renda" type="number" min="1" max="100000000" step="50" value="3000">
   </label>
@@ -88,15 +87,15 @@
 <section id="troca" class="materia">
   <h2>3 · Trocar a dívida cara pela barata</h2>
   <p>No exemplo ilustrativo, R$ 5.000 a 10,00%/mês custam
-  R$ 500,00/mês de juros; a 2,00%/mês, R$ 100,00/mês — economia de
+  R$ 500,00/mês de juros; a 2,00%/mês, R$ 100,00/mês, economia de
   <strong>R$ 400,00/mês</strong>, R$ 4.800,00 em 12 meses. Ajuste com
   as taxas reais que você conseguir e veja o seu número.</p>
   <div class="grade-troca">
     <label class="campo">Saldo a trocar (R$)
       <input id="troca-saldo" type="number" min="0" max="100000000" step="100" value="5000"></label>
-    <label class="campo">Taxa atual (%/mês — premissa)
+    <label class="campo">Taxa atual (%/mês, premissa)
       <input id="troca-atual" type="number" min="0" max="100" step="0.1" value="10"></label>
-    <label class="campo">Taxa nova (%/mês — premissa)
+    <label class="campo">Taxa nova (%/mês, premissa)
       <input id="troca-nova" type="number" min="0" max="100" step="0.1" value="2"></label>
     <label class="campo">Horizonte (meses)
       <input id="troca-meses" type="number" min="1" max="360" step="1" value="12"></label>

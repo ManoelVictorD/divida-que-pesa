@@ -56,16 +56,16 @@ function graficoManchete() {
   // Valores derivados de window.DADOS (pipeline), nunca duplicados à
   // mão: divergência FATOS x séries reprova o build (auditoria 5.1).
   var fatos = DADOS.fatos || {};
-  barra(alvo, 'Famílias endividadas — nov/2026 (Peic/CNC, oficial)',
+  barra(alvo, 'Famílias endividadas, nov/2026 (Peic/CNC, oficial)',
     pct(fatos.peic_endividadas_nov2026_pct, 1),
     fatos.peic_endividadas_nov2026_pct / 100,
     'Projeção para dez/2026: ' + pct(fatos.peic_projecao_dez2026_pct, 0) +
     ' (projeção, não fato realizado).');
-  barra(alvo, 'Juros sobre a renda — recorde desde 2005 (estudo com séries BCB/PNAD, 06/12/2026)',
+  barra(alvo, 'Juros sobre a renda, recorde desde 2005 (estudo com séries BCB/PNAD, 06/12/2026)',
     pct(fatos.juros_sobre_renda_pct), fatos.juros_sobre_renda_pct / 100,
     'De cada R$ 1.000 de renda, ' + brl(fatos.juros_sobre_renda_pct * 10) +
     ' vão para juros.', true);
-  barra(alvo, 'Inadimplência do crédito livre — out/2026, recorde desde 2011 (registrada)',
+  barra(alvo, 'Inadimplência do crédito livre, out/2026, recorde desde 2011 (registrada)',
     pct(fatos.inadimplencia_credito_livre_out2026_pct),
     fatos.inadimplencia_credito_livre_out2026_pct / 100,
     'O peso já virou atraso para parte das famílias.');
@@ -77,7 +77,7 @@ function montarDividas() {
     var caixa = el('fieldset', null, 'divida');
     caixa.appendChild(el('legend', d.rotulo));
     [['saldo', 'Saldo (R$)', d.saldo, '100'],
-     ['taxa', 'Taxa mensal (% — premissa do seu contrato)', d.taxa, '0.1']
+     ['taxa', 'Taxa mensal (%, premissa do seu contrato)', d.taxa, '0.1']
     ].forEach(function (campo) {
       var rotulo = el('label', campo[1], 'campo');
       var input = document.createElement('input');
@@ -127,7 +127,7 @@ function calcular() {
     veredito.textContent = 'Sem juros no cenário: nenhuma dívida com ' +
       'saldo e taxa informados. Preencha uma dívida para ver o ranking.';
   } else {
-    veredito.textContent = 'Os juros somam ' + brl(total) + '/mês — ' +
+    veredito.textContent = 'Os juros somam ' + brl(total) + '/mês, ' +
       pct(pctRenda) + ' da renda de ' + brl(renda) + ' (' +
       brl(total * 12) + ' em 12 meses). A referência registrada é ' +
       pct((DADOS.fatos || {}).juros_sobre_renda_pct) + ' da renda (estudo com séries BCB/PNAD, 06/12/2026). Quem mais pesa: ' +
@@ -138,7 +138,7 @@ function calcular() {
   var maior = Math.max.apply(null, linhas.map(function (l) { return l.juros; }).concat([1]));
   linhas.forEach(function (l) {
     barra(grafico,
-      l.rotulo + ' — saldo ' + brl(l.saldo) + ' a ' + pct(l.taxa) + '/mês (premissa)',
+      l.rotulo + ', saldo ' + brl(l.saldo) + ' a ' + pct(l.taxa) + '/mês (premissa)',
       brl(l.juros) + '/mês', l.juros / maior,
       pct(l.juros / renda * 100) + ' da renda · ' +
       brl(l.juros / renda * 1000) + ' de juros por R$ 1.000 de renda');
@@ -173,7 +173,7 @@ function calcularTroca() {
       brl(economia * meses) + ' em ' + meses + ' meses (saldo constante, ' +
       'premissas suas). ';
   } else if (economia < 0) {
-    texto += 'a taxa nova é mais cara — custaria ' + brl(-economia) +
+    texto += 'a taxa nova é mais cara, custaria ' + brl(-economia) +
       '/mês a mais. Não troque por essa taxa. ';
   } else {
     texto += 'nenhuma economia: as taxas empatam. ';
@@ -221,7 +221,7 @@ function montarTabelas() {
   var lista = document.getElementById('a-verificar');
   (DADOS.a_verificar || []).forEach(function (item) {
     var li = el('li');
-    li.appendChild(el('strong', item.item + ' — '));
+    li.appendChild(el('strong', item.item + ', '));
     li.appendChild(document.createTextNode(
       item.descricao + '. ' + item.impacto + '.'));
     lista.appendChild(li);
@@ -254,9 +254,9 @@ function exportar(formato) {
     });
     baixar('divida-que-pesa.csv', linhas.join('\n') + '\n', 'text/csv');
   } else {
-    var texto = 'Dívida que Pesa — juros de ' + brl(r.total) + '/mês = ' +
+    var texto = 'Dívida que Pesa, juros de ' + brl(r.total) + '/mês = ' +
       pct(r.pctRenda) + ' da renda de ' + brl(r.renda) +
-      ' (referência registrada — estudo com séries BCB/PNAD, 06/12/2026).\n' +
+      ' (referência registrada, estudo com séries BCB/PNAD, 06/12/2026).\n' +
       r.linhas.map(function (l) {
         return '- ' + l.rotulo + ': ' + brl(l.juros) + '/mês (' +
           pct(l.juros / r.renda * 100) + ' da renda; taxa ' + pct(l.taxa) +
