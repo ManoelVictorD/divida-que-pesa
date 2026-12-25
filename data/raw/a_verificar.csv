@@ -1,5 +1,5 @@
 item,descricao,impacto
-taxas-modalidade-bcb,Taxas médias oficiais do BCB por modalidade (rotativo parcelado cheque especial pessoal consignado financiamento) com data de referência,"Sem isso nenhuma taxa por modalidade é afirmada como fato,  o simulador usa premissa de quem usa"
+taxas-modalidade-bcb,Taxas médias oficiais do BCB por modalidade (rotativo parcelado cheque especial pessoal consignado financiamento) com data de referência,"Sem isso nenhuma taxa por modalidade é afirmada como fato, o simulador usa premissa de quem usa"
 saldos-modalidade,Saldos e inadimplência por modalidade nas séries do BCB,Fecha o cruzamento saldo × taxa × inadimplência por modalidade
 peic-dezembro-realizado,Peic/CNC de dezembro/2026 realizado para substituir a projeção de 82%,Projeção nunca vira fato sem a divulgação do mês
 serie-historica-juros-renda,Série histórica de juros sobre a renda desde 2005 com fonte por ponto,Permite gráfico de trajetória em vez de só o recorde pontual

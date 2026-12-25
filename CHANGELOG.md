@@ -1,5 +1,10 @@
 # Changelog
 
+## Não publicado
+
+- Rótulos e notas dos CSV brutos com um espaço só após a vírgula, como
+  no metricas.json versionado, para a reprodutibilidade do CI fechar.
+
 ## Fechamento da quíntupla — 2026-12-17
 
 - Documentação (20/12/2026): captura real da matéria de dados no README, gerada localmente do código do repositório; a política de segurança da página passou a permitir a folha de estilos de acessibilidade da própria origem, que estava bloqueada e deixava o link de pular visível.

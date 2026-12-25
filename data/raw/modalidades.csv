@@ -1,7 +1,7 @@
 modalidade,rotulo,taxa_mensal_pct,status,fonte_id,data_fonte,nota
-cartao_rotativo,Cartão de crédito rotativo,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
-cartao_parcelado,Cartão de crédito parcelado,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
-cheque_especial,Cheque especial,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
-credito_pessoal,Crédito pessoal,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
-consignado,Crédito consignado,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
-financiamento,Financiamento (veículo/imóvel),,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria,  não entra como fato; simule com a taxa do seu contrato"
+cartao_rotativo,Cartão de crédito rotativo,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
+cartao_parcelado,Cartão de crédito parcelado,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
+cheque_especial,Cheque especial,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
+credito_pessoal,Crédito pessoal,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
+consignado,Crédito consignado,,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
+financiamento,Financiamento (veículo/imóvel),,a_verificar,,,"Taxa média oficial por modalidade não confirmada nesta curadoria, não entra como fato; simule com a taxa do seu contrato"
