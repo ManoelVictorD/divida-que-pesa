@@ -174,12 +174,12 @@
     "meses_troca_exemplo": 12.0
   },
   "hashes_sha256_raw": {
-    "a_verificar.csv": "a39ccbd2dccb83335b3efca5128ef15494e52397186333c565454e3e0acb98c9",
-    "cenarios.csv": "2280c103caa8ee0ef48f9ac0a8bb5eb754446a2d67dd31c1e51926162bd5b00b",
-    "fontes.csv": "196eb9d60b47375d0256ca333c16e09b4b8e3ccfeaf22492eadeb3df7d4c9d26",
-    "modalidades.csv": "4d5b639b675e4c5cd61f2fe684475f69eb140dfc54628ea3d7cbfc785ba99f4c",
-    "parametros.csv": "86bf1395a0e1fc900a3562529e7458323f1b47465110bb712e043a6acc85b0b1",
-    "series.csv": "94ee128a1208062fcc37cc371930435d26cd302e20ee378e906c516f2274b9f1"
+    "a_verificar.csv": "77c82b79a2f3b7123f6b6510702ec0666d0de4f180d53f4a1801e75f229dcd42",
+    "cenarios.csv": "dce29d5cd3214860026f0446c4afaea9d9e808675a92a8d3b8c1c0d5de00b1c9",
+    "fontes.csv": "383d239630fb276f98c3142359c7659f8c6c258096797c1029834986d2418d6c",
+    "modalidades.csv": "ef29ba2bfa3d479af28ccd6455bfa68cd3f5d71b6307ea610a89f2f6868a8175",
+    "parametros.csv": "a87cefae63714a7f5a77e32917eea328a1ee0e9173e83597e6119f2b2320b3b1",
+    "series.csv": "a688b587e5e3607463d8cfda49e0f7d0155d394cbe8b39a8821685a8dfb70f00"
   },
   "derivados": {
     "juros_por_1000_de_renda": {
