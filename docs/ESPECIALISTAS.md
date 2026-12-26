@@ -75,3 +75,31 @@ Regras gratuitas do registro público, sem conta paga. Evidência: job
 ## ESP-20 Observabilidade e incidente: veredito 2026-12-23
 
 Reprovado e corrigido na mesma passada (frente RUNBOOK-A, 2026-12-23 16:30 -03): o `docs/RUNBOOK.md` era texto genérico idêntico entre repositórios (408 bytes, 4 itens), sem subida, saúde, comandos nem contatos do próprio serviço. Reescrito específico da stack real de `divida-que-pesa` (3289 bytes) com sintomas, diagnóstico com comandos reais do repositório, mitigação, rollback, escalação e contato, subida, verificação de saúde e limiares do SLO vigente. Veredito após correção: PASSA, pendente apenas a conferência de CI do commit desta passada.
+## Passada ESP-08 a ESP-14 (2026-12-26)
+
+- ESP-08 desktop: N/A. Matéria de dados web e pipeline Python, sem
+  Electron e sem cliente desktop com decisão de certificado TLS.
+- ESP-09 IoT: N/A. Sem firmware ou dispositivo; as séries são
+  estatísticas públicas agregadas.
+- ESP-10 cloud e SRE: PASSA. Orçamento de erro em `docs/SLO.md` com
+  janela de 30 dias e parada de mudanças de apresentação e método.
+- ESP-11 ofensiva: N/A. Sem servidor ou API própria; página estática
+  e pipeline offline não emitem CORS nem refletem origem.
+- ESP-12 defensiva e AppSec (SSDF PW.7): PASSA, decisão abaixo.
+- ESP-13 privacidade: PASSA. Registro do art. 37 em `PRIVACY.md` com
+  séries agregadas, simulação local e geração reproduzível.
+- ESP-14 QA: PASSA. `tests/test_transicao_estado_esp14.py` atravessa
+  os estados da projeção de amortização, 6 de 6 transições do modelo,
+  incluindo pagamento que não cobre os juros como estado sem saída.
+
+### Revisão por tipo de mudança (PW.7)
+
+| Mudança | Revisão legível | Análise automatizada existente |
+|---|---|---|
+| Fórmula financeira | Conta refeita à mão em um cenário | Pytest, mypy e Semgrep no CI |
+| Série ou fonte nova | Fonte, data e total conferidos | Validação de frescor e de esquema |
+| Página e gráficos | Leitura como visitante, número com fonte | Axe, QA visual e checagem de links |
+| Dependência | Diff de requisitos lido por inteiro | pip-audit, Gitleaks e Scorecard |
+
+Triagem da passada: nenhuma série sem fonte encontrada na leitura;
+lacunas eram de registro e de transição, fechadas nesta passada.
